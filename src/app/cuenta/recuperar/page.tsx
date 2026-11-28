@@ -15,8 +15,17 @@ export default function Recuperar() {
     const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
     if (!token) { setTk((k) => k + 1); return setMsg({ ok: false, t: "Estamos verificando que eres una persona. Espera unos segundos y vuelve a pulsar el botón." }); }
     setBusy(true);
-    await createClient().auth.resetPasswordForEmail(email, { captchaToken: token, redirectTo: `${location.origin}/auth/callback?next=/cuenta/nueva-clave` });
+    const { error } = await createClient().auth.resetPasswordForEmail(email, { captchaToken: token, redirectTo: `${location.origin}/auth/callback?next=/cuenta/nueva-clave` });
     setBusy(false); setToken(""); setTk((k) => k + 1);
+    if (error) {
+      const st = (error as { status?: number }).status;
+      const code = (error as { code?: string }).code ?? "";
+      const t = st === 429 || code.includes("rate")
+        ? "Hiciste varios intentos seguidos. Espera unos minutos y vuelve a intentarlo."
+        : code.includes("captcha") ? "No se pudo verificar la seguridad. Vuelve a pulsar el botón."
+        : "No pudimos enviar el correo en este momento. Inténtalo más tarde o pide a la administración que restablezca tu cuenta.";
+      return setMsg({ ok: false, t });
+    }
     // Mismo mensaje exista o no la cuenta, para no revelar quién está registrada.
     setMsg({ ok: true, t: "Si ese correo tiene cuenta, te enviamos un enlace para crear una contraseña nueva. Revisa también spam." });
   }
