@@ -47,3 +47,8 @@ export async function sendReset(fd: FormData) {
   if (error) done("err", "No se pudo enviar el correo. Revisa la configuración de correo.");
   done("ok", `Correo de restablecimiento enviado a ${email}.`);
 }
+
+export async function setTempPassword(fd: FormData) {
+  const pw = String(fd.get("pw") ?? "");
+  await rpc("admin_set_temp_password", { target: String(fd.get("id")), new_password: pw }, "Contraseña temporal puesta. Compártela por un medio privado; sus sesiones abiertas se cerraron.");
+}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { Icon } from "@/components/Icons";
 import Glass from "@/components/Glass";
-import { setSuspended, deleteUser, setRole, sendReset } from "./actions";
+import { setSuspended, deleteUser, setRole, sendReset, setTempPassword } from "./actions";
 import ResetButton from "@/components/ResetButton";
 
 export const dynamic = "force-dynamic";
@@ -55,6 +55,13 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                           <summary aria-label={`Acciones para ${u.email}`}>⋯</summary>
                           <div className="adm-pop">
                             <ResetButton email={u.email} action={sendReset} />
+                            <form action={setTempPassword} className="del">
+                              <b style={{ fontSize: 14 }}>Poner contraseña temporal</b>
+                              <small>Sirve si el correo no llega. Mínimo 8, con letras y números.</small>
+                              <input type="hidden" name="id" value={u.id} />
+                              <input className="adm-in" name="pw" required minLength={8} autoComplete="off" placeholder="Ej: Tati2026ok" />
+                              <button className="btn btn-pri" style={{ all: "unset", cursor: "pointer", background: "var(--cacao)", color: "#fff", borderRadius: 999, padding: "10px 16px", textAlign: "center", fontWeight: 800 }}>Guardar contraseña temporal</button>
+                            </form>
                             {isAdmin
                               ? <form action={setRole}><input type="hidden" name="email" value={u.email} /><input type="hidden" name="role" value="cliente" /><button><Icon n="remove_moderator" />Quitar acceso de administración</button></form>
                               : <form action={setRole}><input type="hidden" name="email" value={u.email} /><input type="hidden" name="role" value="admin" /><button><Icon n="admin_panel_settings" />Dar acceso de administración</button></form>}
