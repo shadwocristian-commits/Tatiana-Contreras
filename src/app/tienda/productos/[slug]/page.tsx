@@ -79,7 +79,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
           <div className="facts">
             <div className="fact" style={{ background: "var(--sage-l)" }}><i aria-hidden><Icon n="picture_as_pdf" /></i><div><b>{p.format || "PDF"}</b><span>imprimible en A4</span></div></div>
             <div className="fact" style={{ background: "var(--honey-l)" }}><i aria-hidden><Icon n="child_care" /></i><div><b>{p.age_range ?? "Todas"}</b><span>edades</span></div></div>
-            <div className="fact" style={{ background: "#DDEEF6" }}><i aria-hidden><Icon n="school" /></i><div><b>{p.area === "clinica" ? "Clínica" : "Educativa"}</b><span>área</span></div></div>
+            <div className="fact" style={{ background: "#E3EBC9" }}><i aria-hidden><Icon n="school" /></i><div><b>{p.area === "clinica" ? "Clínica" : "Educativa"}</b><span>área</span></div></div>
           </div>
           {p.includes?.length > 0 && (<><h3>Qué incluye</h3><ul>{p.includes.map((x, i) => <li key={i}>{x}</li>)}</ul></>)}
           {p.how_to_use?.length > 0 && (<><h3>Cómo usarlo</h3><ol>{p.how_to_use.map((x, i) => <li key={i}>{x}</li>)}</ol></>)}
@@ -109,7 +109,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
           <article key={r.id} className="rev">
             <b>{r.author_name}</b> <span className="stars" aria-label={`${r.rating} de 5`}>{stars(r.rating)}</span>
             <p style={{ margin: "6px 0" }}>{r.comment}</p>
-            {r.admin_reply && <div className="reply"><b>Tatiana:</b> {r.admin_reply}</div>}
+            {r.admin_reply && <div className="reply"><b>Vincorai:</b> {r.admin_reply}</div>}
           </article>
         ))}
         {reviews.length === 0 && <p>Sé la primera persona en opinar.</p>}

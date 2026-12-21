@@ -1,6 +1,6 @@
 // Servicio de la tienda: muestra una pantalla propia cuando no hay internet
 // y guarda las páginas públicas ya vistas para poder mirarlas sin conexión.
-const V = "v3";
+const V = "v4";
 const STATIC = "tc-static-" + V, PAGES = "tc-pages-" + V, FONTS = "tc-fonts-" + V, IMGS = "tc-img-" + V;
 const KEEP = [STATIC, PAGES, FONTS, IMGS];
 const PRECACHE = ["/offline.html", "/vendor/three.min.js", "/icons/icon-192.png"];

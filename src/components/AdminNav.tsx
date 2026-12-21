@@ -16,7 +16,7 @@ export default function AdminNav({ pending }: { pending: number }) {
   const on = (h: string) => (h === "/admin" ? path === "/admin" : path.startsWith(h));
   return (
     <aside className="adm-s" aria-label="Menú del panel">
-      <b>Panel Tatiana</b>
+      <b>Panel Vincorai</b>
       {items.map((i) => (
         <Link key={i.href} href={i.href} className={on(i.href) ? "on" : ""}>
           <span className="adm-l"><Icon n={i.ico} />{i.label}</span>{i.href === "/admin/opiniones" && pending > 0 ? <em className="adm-badge">{pending}</em> : null}

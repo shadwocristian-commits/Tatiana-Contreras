@@ -15,7 +15,7 @@ export default async function Opiniones() {
             <input type="hidden" name="id" value={r.id} />
             <div><b>{r.author_name}</b> · <span style={{ color: "var(--honey)" }}>{"★".repeat(r.rating)}</span> · {r.products?.title}</div>
             <p style={{ margin: 0 }}>{r.comment}</p>
-            <textarea name="reply" rows={2} placeholder="Respuesta de Tatiana (opcional)" />
+            <textarea name="reply" rows={2} placeholder="Tu respuesta (opcional)" />
             <div style={{ display: "flex", gap: 8 }}>
               <button className="btn btn-ok" name="status" value="approved">Aprobar</button>
               <button className="btn" name="status" value="rejected">Rechazar</button>

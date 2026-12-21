@@ -2,13 +2,13 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Materiales de Tatiana",
-    short_name: "Materiales",
+    name: "Vincorai, Centro de Conexiones",
+    short_name: "Vincorai",
     description: "Fichas, tarjetas y guías de psicología clínica y educativa. Descarga inmediata.",
     start_url: "/tienda",
     display: "standalone",
-    background_color: "#FBF7EF",
-    theme_color: "#783818",
+    background_color: "#FFF8E9",
+    theme_color: "#566F2B",
     lang: "es",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

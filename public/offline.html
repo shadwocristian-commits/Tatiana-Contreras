@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#783818">
+<meta name="theme-color" content="#566F2B">
 <meta name="robots" content="noindex">
-<title>Materiales de Tatiana</title>
+<title>Vincorai</title>
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--cream:#FBF7EF;--ink:#3B2314;--muted:#6B5444;--line:#EADFCC;--cacao:#783818;--honey:#F0D27A;--honey-l:#FBEBC0;--sage:#A8C890;--coral:#F29C85;--sky:#8CCBE0}
+:root{--cream:#FFF8E9;--ink:#2F3A20;--muted:#5F6650;--line:#E8E0C8;--cacao:#566F2B;--honey:#F3D58C;--honey-l:#FAEBC8;--sage:#B9CC8A;--coral:#E9892F;--sky:#8CCBE0}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:'Nunito',ui-rounded,system-ui,sans-serif;color:var(--ink);line-height:1.5;
-background:radial-gradient(900px 560px at 100% 0,rgba(240,210,122,.34),transparent 60%),radial-gradient(800px 560px at 0 38%,rgba(168,200,144,.30),transparent 60%),radial-gradient(800px 520px at 100% 80%,rgba(242,156,133,.16),transparent 60%),var(--cream);
+background:radial-gradient(900px 560px at 100% 0,rgba(243,213,140,.34),transparent 60%),radial-gradient(800px 560px at 0 38%,rgba(185,204,138,.30),transparent 60%),radial-gradient(800px 520px at 100% 80%,rgba(233,137,47,.16),transparent 60%),var(--cream);
 padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .a{width:100%;max-width:880px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .art{position:relative;width:min(260px,70vw);aspect-ratio:1/1;flex:none}
 .art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fb{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
-.fb i{display:block;width:62%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B8,var(--honey));position:relative;box-shadow:0 14px 0 rgba(120,56,24,.08)}
+.fb i{display:block;width:62%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B8,var(--honey));position:relative;box-shadow:0 14px 0 rgba(86,111,43,.08)}
 .fb i::before,.fb i::after{content:"";position:absolute;top:44%;width:16%;height:8%;border-bottom:4px solid var(--ink);border-radius:0 0 99px 99px}
 .fb i::before{left:22%}.fb i::after{right:22%}
 .nogl .fb{display:flex}
@@ -85,17 +85,17 @@ s('/vendor/three.min.js',function(){
  function B(w,h,d,c,q){return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,q))}
  function S(rad,c,q){return new THREE.Mesh(new THREE.SphereGeometry(rad,36,36),M(c,q))}
  var g=new THREE.Group();sc.add(g);
- var book=B(3,.5,2,0xF29C85,.5);book.position.set(0,-1.75,.2);g.add(book);
- var pg=B(2.8,.36,1.85,0xFBF7EF,.9);pg.position.set(.08,-1.75,.2);g.add(pg);
- var body=S(1.5,0xF0D27A,.45);body.scale.set(1,.92,.95);body.position.y=-.1;g.add(body);
+ var book=B(3,.5,2,0xE9892F,.5);book.position.set(0,-1.75,.2);g.add(book);
+ var pg=B(2.8,.36,1.85,0xFFF8E9,.9);pg.position.set(.08,-1.75,.2);g.add(pg);
+ var body=S(1.5,0xF3D58C,.45);body.scale.set(1,.92,.95);body.position.y=-.1;g.add(body);
  [-.55,.55].forEach(function(x){
-  var eye=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,10,24,Math.PI),M(0x3B2314,.6));eye.rotation.z=Math.PI;eye.position.set(x,.1,1.38);g.add(eye);
-  var ch=S(.22,0xF29C85,.7);ch.scale.set(1,.6,.3);ch.position.set(x*1.55,-.3,1.3);g.add(ch)});
- var mo=new THREE.Mesh(new THREE.TorusGeometry(.14,.045,10,20,Math.PI),M(0x783818,.6));mo.rotation.z=Math.PI;mo.position.set(0,-.35,1.45);g.add(mo);
- var cap=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24,0,Math.PI*2,0,Math.PI/2),M(0xA8C890,.6));cap.position.set(.3,1.35,.2);cap.rotation.z=-.25;g.add(cap);
+  var eye=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,10,24,Math.PI),M(0x2F3A20,.6));eye.rotation.z=Math.PI;eye.position.set(x,.1,1.38);g.add(eye);
+  var ch=S(.22,0xE9892F,.7);ch.scale.set(1,.6,.3);ch.position.set(x*1.55,-.3,1.3);g.add(ch)});
+ var mo=new THREE.Mesh(new THREE.TorusGeometry(.14,.045,10,20,Math.PI),M(0x566F2B,.6));mo.rotation.z=Math.PI;mo.position.set(0,-.35,1.45);g.add(mo);
+ var cap=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24,0,Math.PI*2,0,Math.PI/2),M(0xB9CC8A,.6));cap.position.set(.3,1.35,.2);cap.rotation.z=-.25;g.add(cap);
  var pom=S(.17,0xFFFFFF,.8);pom.position.set(.5,1.9,.2);g.add(pom);
  var zs=[];[0,1,2].forEach(function(i){var z=new THREE.Mesh(new THREE.TorusGeometry(.12+i*.05,.04,12,24),M(0x8CCBE0,.5));z.position.set(1.7+i*.35,.9+i*.45,.6);g.add(z);zs.push(z)});
- var sh=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.MeshBasicMaterial({color:0x783818,transparent:true,opacity:.10}));sh.rotation.x=-Math.PI/2;sh.position.set(0,-2.05,.2);sc.add(sh);
+ var sh=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.MeshBasicMaterial({color:0x566F2B,transparent:true,opacity:.10}));sh.rotation.x=-Math.PI/2;sh.position.set(0,-2.05,.2);sc.add(sh);
  function size(){var w=art.clientWidth,h=art.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
  if(window.ResizeObserver)new ResizeObserver(function(){size();draw(0)}).observe(art);else addEventListener('resize',function(){size();draw(0)});size();
  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

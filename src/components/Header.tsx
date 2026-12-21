@@ -22,7 +22,7 @@ export default async function Header() {
       <div className="promo"><Icon n="bolt" />Descarga inmediata<span className="hide-m"> · Materiales para terapia clínica y educativa</span></div>
       <header className="hdr" style={{ position: "sticky" }}>
         <div className="wrap hdr-in" style={{ position: "relative" }}>
-          <Link href="/" className="brand"><img src="/images/logo.png" alt="Logo Materiales de Tatiana" /><span>Materiales de Tatiana</span></Link>
+          <Link href="/" className="brand"><img src="/images/logo-vincorai.png" alt="Vincorai, Centro de Conexiones" width={200} height={46} /></Link>
           <Suspense fallback={null}><NavMenu cats={(cats ?? []) as Category[]} loggedIn={!!user} admin={admin} name={name} /></Suspense>
         </div>
       </header>

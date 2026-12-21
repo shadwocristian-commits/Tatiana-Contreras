@@ -7,11 +7,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: { default: "Materiales de Tatiana", template: "Materiales de Tatiana" },
+  title: { default: "Vincorai", template: "Vincorai" },
   description: "Fichas, tarjetas y guías de psicología clínica y educativa, creadas por una psicóloga. Descarga inmediata.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#783818" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#566F2B" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

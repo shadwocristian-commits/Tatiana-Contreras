@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <h3>Materiales de Tatiana</h3>
+            <img className="ftr-logo" src="/images/logo-vincorai-completo.png" alt="Vincorai, Centro de Conexiones" width={170} height={115} />
             <p style={{ margin: 0, maxWidth: 360 }}>Materiales digitales para terapia clínica y educativa: fichas, tarjetas y guías listas para descargar e imprimir.</p>
           </div>
           <div>
@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="aviso">
-          © {new Date().getFullYear()} Materiales de Tatiana. Los materiales son recursos de apoyo y no reemplazan la evaluación, el diagnóstico ni el tratamiento de un profesional. Si estás en una crisis, llama a la Línea 113 (MINSA) o a emergencias.
+          © {new Date().getFullYear()} Vincorai, Centro de Conexiones. Los materiales son recursos de apoyo y no reemplazan la evaluación, el diagnóstico ni el tratamiento de un profesional. Si estás en una crisis, llama a la Línea 113 (MINSA) o a emergencias.
         </p>
       </div>
     </footer>

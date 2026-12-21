@@ -4,7 +4,7 @@ import { submitReview, type ReviewState } from "@/app/actions";
 
 export default function ReviewForm({ productId, slug }: { productId: string; slug: string }) {
   const [state, action, pending] = useActionState<ReviewState, FormData>(submitReview, {});
-  if (state.ok) return <div className="msg msg-ok" role="status">¡Gracias! Tu comentario se publicará cuando Tatiana lo revise.</div>;
+  if (state.ok) return <div className="msg msg-ok" role="status">¡Gracias! Tu comentario se publicará cuando lo revisemos.</div>;
   return (
     <form action={action} style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 640 }}>
       <input type="hidden" name="product_id" value={productId} />
