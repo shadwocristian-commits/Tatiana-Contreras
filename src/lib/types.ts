@@ -1,4 +1,6 @@
 export type Area = "clinica" | "educativa";
+export type Audience = "publico" | "familia";
+export type Section = "terapia" | "sombra";
 
 export type Product = {
   id: string;
@@ -21,6 +23,9 @@ export type Product = {
   rating_avg: number;
   rating_count: number;
   file_path: string | null;
+  audience?: Audience;
+  section?: Section;
+  shadow_area_id?: string | null;
 };
 
 export type Review = {
@@ -35,3 +40,8 @@ export type Review = {
 export type Category = { slug: string; name: string; area?: Area | null };
 
 export const AREA_LABEL: Record<Area, string> = { clinica: "Clínica", educativa: "Educativa" };
+
+export type ShadowArea = { id: string; slug: string; name: string; blurb: string; icon: string; tone: string };
+export const AUDIENCE_LABEL: Record<Audience, string> = { publico: "Público en general", familia: "Solo familias" };
+export type AccountType = "familia" | "publico";
+export const ACCOUNT_LABEL: Record<string, string> = { admin: "Administración", familia: "Familia", publico: "Público en general" };

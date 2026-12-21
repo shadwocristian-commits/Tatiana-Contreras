@@ -13,6 +13,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.redirect(new URL(`/ingresar?next=/cuenta/mis-compras`, req.nextUrl.origin));
 
+  const { data: aud } = await sb.from("products").select("audience").eq("id", id).maybeSingle();
+  if (!aud) return back(req, "Este material es solo para cuentas de familia.");
+
   const { data: own } = await sb
     .from("order_items")
     .select("id, orders!inner(user_id,status)")

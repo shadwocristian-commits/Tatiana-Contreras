@@ -4,7 +4,7 @@ import MaterialesLista, { type Fila } from "@/components/MaterialesLista";
 
 export default async function Materiales() {
   const sb = await createClient();
-  const { data } = await sb.from("products").select("id,title,status,is_free,price_cents,area,cover_url,gallery,file_path,created_by,categories(name)").order("created_at", { ascending: false });
+  const { data } = await sb.from("products").select("id,title,status,is_free,price_cents,area,audience,section,cover_url,gallery,file_path,created_by,categories(name)").order("created_at", { ascending: false });
   const ids = [...new Set((data ?? []).map((r: { created_by: string | null }) => r.created_by).filter(Boolean))] as string[];
   const { data: ps } = ids.length ? await sb.from("profiles").select("id,full_name").in("id", ids) : { data: [] };
   const names = new Map((ps ?? []).map((x: { id: string; full_name: string | null }) => [x.id, x.full_name ?? "—"]));

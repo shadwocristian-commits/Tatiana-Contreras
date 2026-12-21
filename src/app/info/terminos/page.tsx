@@ -3,7 +3,7 @@ import LegalLayout, { type Sec } from "@/components/LegalLayout";
 export const metadata = { title: "Términos y condiciones" };
 
 const secs: Sec[] = [
-  { id: "quienes", title: "Quiénes somos", body: <p>“Vincorai” es una tienda de materiales digitales para terapia clínica y educativa, elaborados por la psicóloga Tatiana Contreras Jacovi. Al usar el sitio aceptas estos términos.</p> },
+  { id: "quienes", title: "Quiénes somos", body: <p>“Vincorai” es una tienda de materiales digitales para terapia clínica y de apoyo de maestra sombra, elaborados por la psicóloga Tatiana Contreras Jacovi. Al usar el sitio aceptas estos términos.</p> },
   { id: "naturaleza", title: "Naturaleza de los materiales", body: <p>Son herramientas de apoyo para terapia, aula y hogar (fichas, tarjetas, guías). No constituyen un servicio de salud ni sustituyen la evaluación, el diagnóstico o el tratamiento de un profesional habilitado.</p> },
   { id: "etico", title: "Uso profesional y ético", body: <p>Quien use los materiales con fines clínicos responde por su formación y por el código de ética de su profesión (en el Perú, el Colegio de Psicólogos del Perú). Está prohibido usarlos para diagnosticar sin habilitación profesional, etiquetar, estigmatizar o discriminar a las personas.</p> },
   { id: "menores", title: "Menores de edad", body: <p>Las cuentas son para mayores de 18 años. Los materiales dirigidos a niñas, niños y adolescentes deben usarse siempre con acompañamiento de una persona adulta responsable o de un profesional.</p> },

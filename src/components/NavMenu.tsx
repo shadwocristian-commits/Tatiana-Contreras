@@ -28,7 +28,7 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
     <div className="mega-col">
       <h3>Área</h3>
       <Link className="mi" href="/tienda?area=clinica" onClick={close}><Icon n="psychology" />Clínica</Link>
-      <Link className="mi" href="/tienda?area=educativa" onClick={close}><Icon n="school" />Educativa</Link>
+      <Link className="mi" href="/maestra-sombra" onClick={close}><Icon n="diversity_1" />Maestra sombra</Link>
     </div>
   );
   return (
@@ -36,7 +36,7 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
       <Glass as="nav" className="nav" aria-label="Principal">
         <button className={`navb${onTienda ? " on" : ""}`} aria-expanded={open} aria-controls="mega" onClick={() => setOpen(!open)}><Icon n="storefront" />Tienda<Icon n="expand_more" /></button>
         <Link className={`navb${inShop && area === "clinica" ? " on" : ""}`} href="/tienda?area=clinica" onClick={close}><Icon n="psychology" />Clínica</Link>
-        <Link className={`navb${inShop && area === "educativa" ? " on" : ""}`} href="/tienda?area=educativa" onClick={close}><Icon n="school" />Educativa</Link>
+        <Link className={`navb${path.startsWith("/maestra-sombra") ? " on" : ""}`} href="/maestra-sombra" onClick={close}><Icon n="diversity_1" />Maestra sombra</Link>
         <Link className={`navb${inShop && gratis ? " on" : ""}`} href="/tienda?gratis=1" onClick={close}><Icon n="redeem" />Gratis</Link>
         <Link className="navb" href="/#guia" onClick={close}><Icon n="help" />Cómo funciona</Link>
       </Glass>

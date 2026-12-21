@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import type { Category, Product } from "@/lib/types";
+import type { Audience, Category, Product, Section, ShadowArea } from "@/lib/types";
 import GalleryEditor, { type GItem } from "@/components/GalleryEditor";
 import { pathFromUrl } from "@/lib/img";
 import { Icon } from "@/components/Icons";
@@ -13,11 +13,13 @@ const slugify = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]
 const safeName = (n: string) => n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9._-]+/g, "-");
 const lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
 
-export default function ProductForm({ categories, product }: { categories: (Category & { id: string })[]; product?: P }) {
+export default function ProductForm({ categories, areas, product }: { categories: (Category & { id: string })[]; areas: ShadowArea[]; product?: P }) {
   const router = useRouter();
   const [title, setTitle] = useState(product?.title ?? "");
   const [slug, setSlug] = useState(product?.slug ?? "");
   const [touched, setTouched] = useState(!!product);
+  const [section, setSection] = useState<Section>(product?.section ?? "terapia");
+  const [audience, setAudience] = useState<Audience | "">(product?.audience ?? "");
   const [free, setFree] = useState(product ? product.is_free || product.price_cents === 0 : true);
   const formRef = useRef<HTMLFormElement>(null);
   const DK = `draft:${product?.id ?? "nuevo"}`;
@@ -81,6 +83,8 @@ export default function ProductForm({ categories, product }: { categories: (Cate
     const uid = ud.user?.id;
     if (!uid) return setError("Tu sesión expiró. Vuelve a ingresar.");
     const file = f.get("file") as File | null;
+    if (!audience) return setError("Elige para quién se publica el material: solo familias o público en general.");
+    if (section === "sombra" && !f.get("shadow_area_id")) return setError("Elige el área de Maestra sombra.");
     const finalSlug = slugify(slug || title);
     if (!finalSlug) return setError("Escribe un título.");
     if (file && file.size > 0) {
@@ -127,8 +131,11 @@ export default function ProductForm({ categories, product }: { categories: (Cate
       description: String(f.get("description") ?? "").trim(),
       includes: lines(String(f.get("includes") ?? "")),
       how_to_use: lines(String(f.get("how_to_use") ?? "")),
-      area: String(f.get("area")),
-      category_id: String(f.get("category_id")) || null,
+      area: section === "sombra" ? "clinica" : String(f.get("area")),
+      category_id: section === "sombra" ? null : String(f.get("category_id")) || null,
+      section,
+      shadow_area_id: section === "sombra" ? String(f.get("shadow_area_id")) : null,
+      audience,
       age_range: String(f.get("age_range") ?? "").trim() || null,
       format: String(f.get("format") ?? "PDF").trim() || "PDF",
       is_free: free,
@@ -165,15 +172,42 @@ export default function ProductForm({ categories, product }: { categories: (Cate
       <label className="af">Enlace (se genera solo)<input name="slug" value={slug} onChange={(e) => { setTouched(true); setSlug(e.target.value); }} placeholder="tarjetas-de-emociones" /></label>
       <label className="af">Descripción<textarea name="description" rows={4} defaultValue={product?.description} placeholder="Para qué sirve, a quién va dirigido y cómo usarlo en sesión." /></label>
       <div className="af-row">
-        <label className="af">Tipo de terapia
-          <select name="category_id" defaultValue={product?.category_id ?? ""} required>
-            <option value="" disabled>Elige…</option>
-            {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+        <label className="af">Sección
+          <select value={section} onChange={(e) => setSection(e.target.value as Section)}>
+            <option value="terapia">Terapia</option><option value="sombra">Maestra sombra</option>
           </select>
         </label>
-        <label className="af">Área
-          <select name="area" defaultValue={product?.area ?? "clinica"}><option value="clinica">Clínica</option><option value="educativa">Educativa</option></select>
-        </label>
+        {section === "sombra" ? (
+          <label className="af">Área de Maestra sombra
+            <select name="shadow_area_id" defaultValue={product?.shadow_area_id ?? ""} required>
+              <option value="" disabled>Elige…</option>
+              {areas.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+            </select>
+          </label>
+        ) : (
+          <label className="af">Tipo de terapia
+            <select name="category_id" defaultValue={product?.category_id ?? ""} required>
+              <option value="" disabled>Elige…</option>
+              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </label>
+        )}
+        {section === "terapia" && (
+          <label className="af">Área
+            <select name="area" defaultValue={product?.area === "educativa" ? "educativa" : "clinica"}><option value="clinica">Clínica</option>{product?.area === "educativa" && <option value="educativa">Educativa</option>}</select>
+          </label>
+        )}
+      </div>
+      <div role="radiogroup" aria-label="¿Para quién se publica?">
+        <p className="opt-cap" style={{ marginTop: 4 }}>¿Para quién se publica? <span style={{ color: "var(--coral)" }}>obligatorio</span></p>
+        <div className="opts">
+          {([["familia", "family_restroom", "Solo familias", "Solo lo ven cuentas de familia con sesión iniciada."], ["publico", "groups", "Público en general", "Lo ve cualquier visitante y cualquier cuenta."]] as const).map(([k, ic, t, d]) => (
+            <button key={k} type="button" role="radio" aria-checked={audience === k} className={`opt${audience === k ? " on" : ""}`} onClick={() => setAudience(k)}>
+              <span className="rd"><Icon n="check" /></span><span className="oi"><Icon n={ic} size={28} /></span><b>{t}</b><small>{d}</small>
+            </button>
+          ))}
+        </div>
+        <small style={{ color: "var(--muted)" }}>Un material tiene una sola audiencia. No se puede guardar sin elegirla.</small>
       </div>
       <div className="af-row">
         <label className="af">Edades<input name="age_range" defaultValue={product?.age_range ?? ""} placeholder="Ej.: 4 a 8 años" /></label>
@@ -215,7 +249,7 @@ export default function ProductForm({ categories, product }: { categories: (Cate
       <label className="af-chk"><input type="checkbox" name="is_published" defaultChecked={product?.is_published} /> Publicado (visible en la tienda)</label>
       {error && <div className="msg msg-err" role="alert">{error}</div>}
       <div style={{ display: "flex", gap: 10 }}>
-        <button className="btn btn-honey" disabled={busy}>{busy ? "Guardando…" : "Guardar material"}</button>
+        <button className="btn btn-honey" disabled={busy || !audience}>{busy ? "Guardando…" : "Guardar material"}</button>
         <button type="button" className="btn" onClick={() => router.push("/admin/materiales")}>Cancelar</button>
       </div>
     </form>

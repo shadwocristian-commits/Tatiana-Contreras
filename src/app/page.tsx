@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createClient, getUser } from "@/lib/supabase/server";
-import { getCategorias, getPagosActivos } from "@/lib/publico";
+import { getAreasSombra, getCategorias, getPagosActivos } from "@/lib/publico";
 import AccessCard from "@/components/AccessCard";
 import ProductCard from "@/components/ProductCard";
 import { Icon, TherapyIcon } from "@/components/Icons";
@@ -12,12 +12,13 @@ const TONES = ["t-sage", "t-honey", "t-sky", "t-coral", "t-sage", "t-honey"];
 
 export default async function Home() {
   const sb = await createClient();
-  const [user, payments, { data }, cats, { data: all }] = await Promise.all([
+  const [user, payments, { data }, cats, { data: all }, areasSombra] = await Promise.all([
     getUser(),
     getPagosActivos(),
     sb.from("products").select("*").eq("is_published", true).order("created_at", { ascending: false }).limit(3),
     getCategorias(),
     sb.from("products").select("category_id").eq("is_published", true),
+    getAreasSombra(),
   ]);
   const products = (data ?? []) as Product[];
   const categories = cats as (Category & { id: string })[];
@@ -64,6 +65,21 @@ export default async function Home() {
                 </Link>
               );
             })}
+          </div>
+        </section>
+      </div>
+
+      <div className="wrap">
+        <section className="sec" id="maestra-sombra">
+          <div className="sec-h"><h2 className="sec-t">Maestra sombra</h2><Link href="/maestra-sombra" style={{ fontWeight: 800 }}>Ver áreas →</Link></div>
+          <div className="tiles">
+            {areasSombra.map((a) => (
+              <Link key={a.slug} href={`/maestra-sombra/${a.slug}`} className={`tile ${a.tone}`}>
+                <span className="ic"><Icon n={a.icon} size={34} /></span>
+                <h3 style={{ marginTop: 74 }}>{a.name}</h3>
+                <span>{a.blurb}</span>
+              </Link>
+            ))}
           </div>
         </section>
       </div>

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Icon } from "@/components/Icons";
 import { pathFromUrl } from "@/lib/img";
 
-export type Fila = { id: string; title: string; status: "publicado" | "borrador" | "agotado" | "archivado"; is_free: boolean; price_cents: number; area: string; cover_url: string | null; gallery: string[] | null; file_path: string | null; created_by?: string | null; autor?: string; categories: { name: string } | null };
+export type Fila = { id: string; title: string; status: "publicado" | "borrador" | "agotado" | "archivado"; is_free: boolean; price_cents: number; area: string; audience?: string; section?: string; cover_url: string | null; gallery: string[] | null; file_path: string | null; created_by?: string | null; autor?: string; categories: { name: string } | null };
 
 const TABS = [["todos", "Todos"], ["publicado", "Publicados"], ["borrador", "Borradores"], ["agotado", "Agotados"], ["archivado", "Archivados"]] as const;
 const LABEL: Record<string, string> = { publicado: "Publicado", borrador: "Borrador", agotado: "Agotado", archivado: "Archivado" };
@@ -100,7 +100,7 @@ export default function MaterialesLista({ rows }: { rows: Fila[] }) {
               {shown.map((p) => (
                 <tr key={p.id}>
                   <td><input type="checkbox" aria-label={`Seleccionar ${p.title}`} checked={sel.has(p.id)} onChange={() => toggle(p.id)} /></td>
-                  <td><b>{p.title}</b><small className="ml-meta">{[p.categories?.name, p.autor, p.is_free || p.price_cents === 0 ? "Gratis" : `S/ ${(p.price_cents / 100).toFixed(2)}`].filter(Boolean).join(" · ")}</small></td>
+                  <td><b>{p.title}</b> <span className={`mini ${p.audience === "familia" ? "m-par" : "m-pub"}`}><Icon n={p.audience === "familia" ? "family_restroom" : "groups"} />{p.audience === "familia" ? "Solo familias" : "Público"}</span>{p.section === "sombra" && <> <span className="mini m-pub"><Icon n="diversity_1" />Maestra sombra</span></>}<small className="ml-meta">{[p.categories?.name, p.autor, p.is_free || p.price_cents === 0 ? "Gratis" : `S/ ${(p.price_cents / 100).toFixed(2)}`].filter(Boolean).join(" · ")}</small></td>
                   <td className="hm">{p.categories?.name ?? "—"}</td>
                   <td className="hm">{p.autor ?? "—"}</td>
                   <td className="hm">{p.is_free || p.price_cents === 0 ? "Gratis" : `S/ ${(p.price_cents / 100).toFixed(2)}`}</td>

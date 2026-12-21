@@ -8,13 +8,13 @@ export default function Footer() {
         <div className="ftr-grid">
           <div>
             <img className="ftr-logo" src="/images/logo-vincorai-completo.png" alt="Vincorai, Centro de Conexiones" width={170} height={115} />
-            <p style={{ margin: 0, maxWidth: 360 }}>Materiales digitales para terapia clínica y educativa: fichas, tarjetas y guías listas para descargar e imprimir.</p>
+            <p style={{ margin: 0, maxWidth: 360 }}>Materiales digitales para terapia clínica y maestra sombra: fichas, tarjetas y guías listas para descargar e imprimir.</p>
           </div>
           <div>
             <h3>Tienda</h3>
             <Link href="/tienda"><Icon n="grid_view" />Todos los materiales</Link>
             <Link href="/tienda?area=clinica"><Icon n="psychology" />Clínica</Link>
-            <Link href="/tienda?area=educativa"><Icon n="school" />Educativa</Link>
+            <Link href="/maestra-sombra"><Icon n="diversity_1" />Maestra sombra</Link>
             <Link href="/tienda?gratis=1"><Icon n="redeem" />Gratis</Link>
           </div>
           <div>

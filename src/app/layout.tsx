@@ -9,10 +9,10 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: { default: "Vincorai", template: "Vincorai" },
-  description: "Fichas, tarjetas y guías de psicología clínica y educativa, creadas por una psicóloga. Descarga inmediata.",
+  description: "Fichas, tarjetas y guías de psicología clínica y apoyo de maestra sombra, creadas por una psicóloga. Descarga inmediata.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#566F2B" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FFF8E9" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

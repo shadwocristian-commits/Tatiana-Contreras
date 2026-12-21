@@ -28,8 +28,10 @@ export async function deleteUser(fd: FormData) {
 
 export async function setRole(fd: FormData) {
   const email = String(fd.get("email") ?? "");
-  const role = fd.get("role") === "cliente" ? "cliente" : "admin";
-  await rpc("admin_set_role", { target_email: email, new_role: role }, role === "admin" ? "Acceso de administradora concedido." : "Acceso de administradora retirado.");
+  const r = String(fd.get("role"));
+  const role = r === "familia" || r === "publico" ? r : "admin";
+  const ok = role === "admin" ? "Acceso de administradora concedido." : role === "familia" ? "La cuenta ahora es de familia." : "La cuenta ahora es de público en general.";
+  await rpc("admin_set_role", { target_email: email, new_role: role }, ok);
 }
 
 export async function sendReset(fd: FormData) {
@@ -51,4 +53,29 @@ export async function sendReset(fd: FormData) {
 export async function setTempPassword(fd: FormData) {
   const pw = String(fd.get("pw") ?? "");
   await rpc("admin_set_temp_password", { target: String(fd.get("id")), new_password: pw }, "Contraseña temporal puesta. Compártela por un medio privado; sus sesiones abiertas se cerraron.");
+}
+
+export type NuevaState = { error?: string; ok?: { email: string; password: string; type: string; nombre: string } };
+
+function genClave() {
+  const L = "abcdefghjkmnpqrstuvwxyz", U = "ABCDEFGHJKMNPQRSTUVWXYZ", D = "23456789";
+  const pick = (s: string) => s[crypto.getRandomValues(new Uint32Array(1))[0] % s.length];
+  return `${pick(U)}${pick(L)}${pick(L)}${pick(L)}-${pick(L)}${pick(L)}${pick(U)}${pick(D)}-${pick(D)}${pick(D)}`;
+}
+
+export async function crearCuenta(_prev: NuevaState, fd: FormData): Promise<NuevaState> {
+  const sb = await createClient();
+  const type = String(fd.get("type") ?? "");
+  const first = String(fd.get("first") ?? "").trim(), last = String(fd.get("last") ?? "").trim();
+  const email = String(fd.get("email") ?? "").trim();
+  if (type !== "familia" && type !== "publico") return { error: "Elige el tipo de cuenta: familia o público en general." };
+  const password = genClave();
+  const { error } = await sb.rpc("admin_create_user", {
+    p_email: email, p_first: first, p_last: last, p_phone: String(fd.get("phone") ?? "").replace(/\s/g, ""),
+    p_dni: String(fd.get("dni") ?? "").trim(), p_district: String(fd.get("district") ?? "").trim(),
+    p_type: type, p_password: password, p_must_change: fd.get("must") === "on",
+  });
+  revalidatePath("/admin/usuarios");
+  if (error) return { error: error.message.includes("forbidden") ? "No tienes permiso." : error.message };
+  return { ok: { email: email.toLowerCase(), password, type, nombre: `${first} ${last}` } };
 }

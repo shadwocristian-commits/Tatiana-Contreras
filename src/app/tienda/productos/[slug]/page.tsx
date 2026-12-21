@@ -1,7 +1,7 @@
 import Gallery from "@/components/Gallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient, getUser } from "@/lib/supabase/server";
+import { createClient, getUser, getAccountKind } from "@/lib/supabase/server";
 import { getPagosActivos } from "@/lib/publico";
 import { priceLabel } from "@/lib/pagos";
 import { acquireProduct } from "@/app/actions";
@@ -25,7 +25,20 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const sb = await createClient();
   const { data } = await sb.from("products").select("*").eq("slug", slug).eq("is_published", true).maybeSingle();
-  if (!data) notFound();
+  if (!data) {
+    // Un material de familias no se revela a quien no tiene acceso: se ve igual que uno que no existe.
+    if ((await getAccountKind()) === "familia" || (await getAccountKind()) === "admin") notFound();
+    return (
+      <div className="wrap" style={{ padding: "48px 0" }}>
+        <div className="box" style={{ maxWidth: 560 }}>
+          <h1 style={{ fontSize: 34 }}>Material no disponible</h1>
+          <p>Este material no existe o es solo para cuentas de familia. Si eres familia, entra con tu cuenta de familia.</p>
+          <Link className="btn btn-pri" href="/ingresar" style={{ color: "#fff" }}>Ingresar</Link>{" "}
+          <Link className="btn" href="/tienda">Ver materiales</Link>
+        </div>
+      </div>
+    );
+  }
   const p = data as Product;
   const [payments, user] = await Promise.all([getPagosActivos(), getUser()]);
 
@@ -52,10 +65,10 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
       <div style={{ padding: "28px 0 0", fontSize: 14 }}><Link href="/">Inicio</Link> / <Link href="/tienda">Tienda</Link> / <b>{p.title}</b></div>
       <div className="pd">
         <div className="pd-cover" style={{ flex: "1 1 520px" }}>
-          {imgs.length ? <Gallery images={imgs} title={p.title} alts={p.gallery?.length ? p.gallery_alt : null} /> : <div className="pd-ph"><span>{p.format || "PDF"} · {p.area === "clinica" ? "Clínica" : "Educativa"}</span><b>{p.title}</b></div>}
+          {imgs.length ? <Gallery images={imgs} title={p.title} alts={p.gallery?.length ? p.gallery_alt : null} /> : <div className="pd-ph"><span>{p.format || "PDF"} · {p.section === "sombra" ? "Maestra sombra" : p.area === "clinica" ? "Clínica" : "Educativa"}</span><b>{p.title}</b></div>}
         </div>
         <div className="pd-info">
-          <span className="tag">{p.area === "clinica" ? "Clínica" : "Educativa"}{p.is_sample ? " · Ejemplo" : ""}</span>
+          <span className="tag">{p.section === "sombra" ? "Maestra sombra" : p.area === "clinica" ? "Clínica" : "Educativa"}{p.is_sample ? " · Ejemplo" : ""}</span> <span className={`mini ${p.audience === "familia" ? "m-par" : "m-pub"}`}><Icon n={p.audience === "familia" ? "family_restroom" : "groups"} />{p.audience === "familia" ? "Solo familias" : "Público en general"}</span>
           <h1 style={{ fontSize: 40 }}>{p.title}</h1>
           <a href="#opiniones" style={{ fontWeight: 700 }}>
             <span className="stars" aria-hidden>{stars(p.rating_avg ?? 0)}</span>{" "}
@@ -79,7 +92,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
           <div className="facts">
             <div className="fact" style={{ background: "var(--sage-l)" }}><i aria-hidden><Icon n="picture_as_pdf" /></i><div><b>{p.format || "PDF"}</b><span>imprimible en A4</span></div></div>
             <div className="fact" style={{ background: "var(--honey-l)" }}><i aria-hidden><Icon n="child_care" /></i><div><b>{p.age_range ?? "Todas"}</b><span>edades</span></div></div>
-            <div className="fact" style={{ background: "#E3EBC9" }}><i aria-hidden><Icon n="school" /></i><div><b>{p.area === "clinica" ? "Clínica" : "Educativa"}</b><span>área</span></div></div>
+            <div className="fact" style={{ background: "#E3EBC9" }}><i aria-hidden><Icon n="school" /></i><div><b>{p.section === "sombra" ? "Maestra sombra" : p.area === "clinica" ? "Clínica" : "Educativa"}</b><span>área</span></div></div>
           </div>
           {p.includes?.length > 0 && (<><h3>Qué incluye</h3><ul>{p.includes.map((x, i) => <li key={i}>{x}</li>)}</ul></>)}
           {p.how_to_use?.length > 0 && (<><h3>Cómo usarlo</h3><ol>{p.how_to_use.map((x, i) => <li key={i}>{x}</li>)}</ol></>)}

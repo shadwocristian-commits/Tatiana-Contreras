@@ -4,11 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Vincorai, Centro de Conexiones",
     short_name: "Vincorai",
-    description: "Fichas, tarjetas y guías de psicología clínica y educativa. Descarga inmediata.",
+    description: "Fichas, tarjetas y guías de psicología clínica y apoyo de maestra sombra. Descarga inmediata.",
     start_url: "/tienda",
     display: "standalone",
     background_color: "#FFF8E9",
-    theme_color: "#566F2B",
+    theme_color: "#FFF8E9",
     lang: "es",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

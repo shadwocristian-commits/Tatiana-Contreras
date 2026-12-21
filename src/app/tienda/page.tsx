@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getAccountKind } from "@/lib/supabase/server";
 import { getCategorias, getPagosActivos } from "@/lib/publico";
-import ProductCard from "@/components/ProductCard";
+import ProductCard, { LockedCard } from "@/components/ProductCard";
 import type { Category, Product } from "@/lib/types";
 
 export const metadata = { title: "Tienda de materiales" };
 export const dynamic = "force-dynamic";
 
-type SP = { area?: string; cat?: string; q?: string; gratis?: string };
+type SP = { area?: string; cat?: string; q?: string; gratis?: string; seccion?: string };
 
 export default async function Tienda({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -16,7 +16,8 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
   const categories = cats as (Category & { id: string })[];
 
   let query = sb.from("products").select("*").eq("is_published", true).order("created_at", { ascending: false });
-  if (sp.area === "clinica" || sp.area === "educativa") query = query.eq("area", sp.area);
+  if (sp.seccion === "terapia" || sp.seccion === "sombra") query = query.eq("section", sp.seccion);
+  if (sp.area === "clinica") query = query.eq("area", sp.area);
   const cat = categories.find((c) => c.slug === sp.cat);
   if (cat) query = query.eq("category_id", cat.id);
   if (sp.gratis === "1") query = query.or("is_free.eq.true,price_cents.eq.0");
@@ -24,6 +25,10 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
   if (q) query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%`);
   const { data } = await query;
   const products = (data ?? []) as Product[];
+  const kind = await getAccountKind();
+  const filtering = !!(sp.q || sp.cat || sp.gratis || sp.seccion || sp.area);
+  const { data: lockedN } = kind === "familia" || kind === "admin" || filtering ? { data: 0 } : await sb.rpc("locked_count");
+  const locked = Math.min(Number(lockedN ?? 0), 3);
 
   const href = (o: Partial<SP>) => {
     const p = new URLSearchParams();
@@ -38,10 +43,10 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
       <h1 style={{ fontSize: 48, marginTop: 8 }}>Materiales</h1>
       <div className="shop">
         <aside className="filters" aria-label="Filtros">
-          <h3>Área</h3>
-          <Link className={!sp.area ? "on" : ""} href={href({ area: undefined })}>Todas</Link>
-          <Link className={sp.area === "clinica" ? "on" : ""} href={href({ area: "clinica" })}>Clínica</Link>
-          <Link className={sp.area === "educativa" ? "on" : ""} href={href({ area: "educativa" })}>Educativa</Link>
+          <h3>Sección</h3>
+          <Link className={!sp.seccion ? "on" : ""} href={href({ seccion: undefined, area: undefined })}>Todas</Link>
+          <Link className={sp.seccion === "terapia" ? "on" : ""} href={href({ seccion: "terapia", area: undefined })}>Terapia</Link>
+          <Link className={sp.seccion === "sombra" ? "on" : ""} href={href({ seccion: "sombra", area: undefined })}>Maestra sombra</Link>
           <h3>Tipo de terapia</h3>
           {categories.map((c) => (
             <Link key={c.slug} className={sp.cat === c.slug ? "on" : ""} href={href({ cat: sp.cat === c.slug ? undefined : c.slug })}>{c.name}</Link>
@@ -51,18 +56,19 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
         </aside>
         <section className="catalog">
           <form action="/tienda" style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap" }} role="search">
-            {sp.area && <input type="hidden" name="area" value={sp.area} />}
+            {sp.seccion && <input type="hidden" name="seccion" value={sp.seccion} />}
             <label htmlFor="q" style={{ position: "absolute", left: -9999 }}>Buscar</label>
             <div className="searchbar" style={{ flex: 1, minWidth: 240 }}>
               <input id="q" name="q" defaultValue={sp.q} placeholder="Buscar por tema o título" />
               <button className="btn btn-pri" style={{ minHeight: 44 }}>Buscar</button>
             </div>
           </form>
-          {products.length === 0 ? (
+          {products.length === 0 && locked === 0 ? (
             <div className="box">No encontramos materiales con esos filtros. <Link href="/tienda" style={{ fontWeight: 800 }}>Ver todos</Link></div>
           ) : (
             <div className="grid3" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
               {products.map((p) => <ProductCard key={p.id} p={p} payments={payments} />)}
+              {Array.from({ length: locked }, (_, i) => <LockedCard key={`l${i}`} kind={kind === "visitante" ? "visitante" : "publico"} />)}
             </div>
           )}
         </section>

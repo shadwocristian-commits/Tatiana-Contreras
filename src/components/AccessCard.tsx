@@ -13,6 +13,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
   const [mode, setMode] = useState<"ingresar" | "registro">(initial);
   const [token, setToken] = useState("");
   const [terms, setTerms] = useState(false);
+  const [type, setType] = useState<"familia" | "publico" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
@@ -35,6 +36,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
       if (np) return setError(np);
       const pp = passwordProblem(password);
       if (pp) return setError(pp);
+      if (!type) return setError("Elige cómo vas a usar Vincorai: familia o público en general.");
       if (!terms) return setError("Debes aceptar los términos y condiciones.");
     }
     setBusy(true);
@@ -58,6 +60,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
             first_names: String(f.get("first") ?? "").trim(),
             last_names: String(f.get("last") ?? "").trim(),
             terms_accepted: true,
+            account_type: type,
           },
         },
       });
@@ -77,12 +80,26 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
     <section id="acceso" className="access" aria-label="Acceso a tu cuenta">
       <div>
         <h2 style={{ fontSize: 30 }}>{mode === "ingresar" ? "Bienvenida de nuevo" : "Crea tu cuenta gratis"}</h2>
-        <p style={{ margin: "6px 0 0", color: "var(--muted)" }}>{mode === "ingresar" ? "Entra para ver y descargar tus materiales." : "Descarga materiales y deja tu opinión."}</p>
+        <p style={{ margin: "6px 0 0", color: "var(--muted)" }}>{mode === "ingresar" ? "Entra para ver y descargar tus materiales." : type === "familia" ? "Verás los materiales de tu psicóloga y también los abiertos para todos." : type === "publico" ? "Verás los materiales abiertos para todos." : "Descarga materiales y deja tu opinión."}</p>
       </div>
       <Glass className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={mode === "ingresar"} className={mode === "ingresar" ? "on" : ""} onClick={() => setMode("ingresar")}>Ingresar</button>
         <button type="button" role="tab" aria-selected={mode === "registro"} className={mode === "registro" ? "on" : ""} onClick={() => setMode("registro")}>Crear cuenta</button>
       </Glass>
+      {mode === "registro" && (
+        <div role="radiogroup" aria-label="¿Cómo vas a usar Vincorai?">
+          <p className="opt-cap">¿Cómo vas a usar Vincorai?</p>
+          <div className="opts">
+            {([["familia", "family_restroom", "Soy familia", "Mi psicóloga me dio materiales para trabajar con mi niño o niña."], ["publico", "groups", "Público en general", "Quiero ver y descargar los materiales abiertos para todos."]] as const).map(([k, ic, t, d]) => (
+              <button key={k} type="button" role="radio" aria-checked={type === k} className={`opt${type === k ? " on" : ""}`} onClick={() => setType(k)}>
+                <span className="rd"><Icon n="check" /></span>
+                <span className="oi"><Icon n={ic} size={28} /></span>
+                <b>{t}</b><small>{d}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
         {mode === "registro" && (
           <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 12 }}>
@@ -102,7 +119,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
         <Turnstile key={tk} onToken={setToken} onError={onTsError} visible={tsVisible} />
         {error && <div className="msg msg-err" role="alert"><Icon n="error" />{error}</div>}
         {ok && <div className="msg msg-ok" role="status"><Icon n="check_circle" />{ok}</div>}
-        <button className="btn btn-pri" type="submit" disabled={busy}>{busy ? "Un momento…" : mode === "ingresar" ? "Ingresar" : "Crear cuenta"}</button>
+        <button className="btn btn-pri" type="submit" disabled={busy}>{busy ? "Un momento…" : mode === "ingresar" ? "Ingresar" : type === "familia" ? "Crear cuenta de familia" : "Crear cuenta"}</button>
       </form>
       {process.env.NEXT_PUBLIC_GOOGLE_ENABLED === "true" && (
         <button className="btn" type="button" onClick={google}>Continuar con Google</button>

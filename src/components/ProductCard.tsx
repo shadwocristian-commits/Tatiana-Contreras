@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AREA_LABEL, type Product } from "@/lib/types";
+import { Icon } from "@/components/Icons";
 import { priceLabel } from "@/lib/pagos";
 
 export function Stars({ value }: { value: number }) {
@@ -27,8 +28,9 @@ export default function ProductCard({ p, payments }: { p: Product; payments: boo
     <article className={"card" + (p.status === "agotado" ? " is-out" : "")}>
       <div className={`thumb ${tone(p.slug)}${p.cover_url ? " has-img" : ""}`}>
         {p.cover_url && <><img className="fg" src={p.cover_url} alt={`Portada de ${p.title}`} loading="lazy" decoding="async" /></>}
-        <span className="tag">{p.status === "agotado" ? "Agotado" : AREA_LABEL[p.area]}</span>
+        <span className="tag">{p.status === "agotado" ? "Agotado" : p.section === "sombra" ? "Maestra sombra" : AREA_LABEL[p.area]}</span>
         <span className="tag" style={{ background: "var(--ink)", color: "#fff" }}>{p.format}</span>
+        <AudienceBadge a={p.audience} />
       </div>
       <div className="card-b">
         <h3>{p.title}</h3>
@@ -37,6 +39,32 @@ export default function ProductCard({ p, payments }: { p: Product; payments: boo
           <b style={{ fontSize: 18 }}>{priceLabel(p, payments)}</b>
           <Link className="btn btn-pri" href={`/tienda/productos/${p.slug}`} style={{ minHeight: 44, color: "#fff" }}>Ver material</Link>
         </div>
+      </div>
+    </article>
+  );
+}
+
+export function AudienceBadge({ a, style }: { a?: Product["audience"]; style?: React.CSSProperties }) {
+  const fam = a === "familia";
+  return (
+    <span className={`mini ${fam ? "m-par" : "m-pub"}`} style={{ position: "absolute", left: 12, bottom: 12, zIndex: 2, ...style }}>
+      <Icon n={fam ? "family_restroom" : "groups"} />{fam ? "Solo familias" : "Público en general"}
+    </span>
+  );
+}
+
+/** Tarjeta de candado: no lleva datos del material, solo invita a ingresar como familia. */
+export function LockedCard({ kind }: { kind: "visitante" | "publico" }) {
+  return (
+    <article className="card locked" aria-label="Material solo para familias">
+      <div className="thumb w1" />
+      <div className="card-b" style={{ minHeight: 120 }}><h3>Material para familias</h3></div>
+      <div className="lockov">
+        <Icon n="lock" />
+        <span>Material para familias</span>
+        {kind === "visitante"
+          ? <a className="btn btn-pri" href="/registro" style={{ color: "#fff" }}>Ingresar como familia</a>
+          : <small>Tu cuenta es de público en general</small>}
       </div>
     </article>
   );

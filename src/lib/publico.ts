@@ -21,3 +21,12 @@ export const getPagosActivos = unstable_cache(
   ["pagos-activos"],
   { revalidate: 300, tags: ["catalogo"] },
 );
+
+export const getAreasSombra = unstable_cache(
+  async () => {
+    const { data } = await anon().from("shadow_areas").select("id,slug,name,blurb,icon,tone").order("sort");
+    return (data ?? []) as import("./types").ShadowArea[];
+  },
+  ["areas-sombra"],
+  { revalidate: 300, tags: ["catalogo"] },
+);

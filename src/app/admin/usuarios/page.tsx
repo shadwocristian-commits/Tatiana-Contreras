@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icons";
 import Glass from "@/components/Glass";
 import { setSuspended, deleteUser, setRole, sendReset, setTempPassword } from "./actions";
 import ResetButton from "@/components/ResetButton";
+import { ACCOUNT_LABEL } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 type U = { id: string; email: string; full_name: string | null; role: string; created_at: string; banned_until: string | null; confirmed: boolean };
@@ -17,17 +18,19 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
   const susp = (u: U) => !!u.banned_until && new Date(u.banned_until) > new Date();
   const term = q.trim().toLowerCase();
   const rows = all.filter((u) =>
-    (f === "admin" ? u.role === "admin" : f === "suspendidos" ? susp(u) : true) &&
+    (f === "admin" ? u.role === "admin" : f === "familia" ? u.role === "familia" : f === "publico" ? u.role === "publico" : f === "suspendidos" ? susp(u) : true) &&
     (!term || (u.full_name ?? "").toLowerCase().includes(term) || u.email.toLowerCase().includes(term)));
   const tab = (k: string, label: string, n: number) => <Link key={k} href={`/admin/usuarios?f=${k}`} className={f === k ? "on" : ""}>{label} · {n}</Link>;
   return (
     <>
-      <div className="adm-top"><h1>Usuarios</h1></div>
+      <div className="adm-top"><h1>Usuarios</h1><Link className="btn btn-honey" href="/admin/usuarios/nueva"><Icon n="person_add" />Crear cuenta</Link></div>
       {ok && <div className="adm-msg ok" role="status">{ok}</div>}
       {err && <div className="adm-msg err" role="alert">{err}</div>}
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
         <Glass as="nav" className="adm-tabs" aria-label="Filtros">
           {tab("todos", "Todos", all.length)}
+          {tab("familia", "Familias", all.filter((u) => u.role === "familia").length)}
+          {tab("publico", "Público", all.filter((u) => u.role === "publico").length)}
           {tab("admin", "Equipo admin", all.filter((u) => u.role === "admin").length)}
           {tab("suspendidos", "Suspendidos", all.filter(susp).length)}
         </Glass>
@@ -47,7 +50,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                   <tr key={u.id}>
                     <td><span style={{ display: "flex", gap: 10, alignItems: "center" }}><span className="adm-av">{(u.full_name || u.email)[0]?.toUpperCase()}</span><b>{u.full_name || "—"}</b></span></td>
                     <td>{u.email}</td>
-                    <td><span className={`adm-st ${isAdmin ? "warn" : ""}`}>{isAdmin ? "Administración" : "Cliente"}</span></td>
+                    <td><span className={`adm-st ${isAdmin ? "warn" : ""}`}>{ACCOUNT_LABEL[u.role] ?? u.role}</span></td>
                     <td><span className={`adm-st ${s ? "bad" : u.confirmed ? "ok" : "warn"}`}>{s ? "Suspendida" : u.confirmed ? "Activa" : "Sin confirmar"}</span></td>
                     <td>
                       {isMe ? <small style={{ color: "var(--muted)" }}>Tú</small> : (
@@ -63,8 +66,12 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                               <button className="btn btn-pri" style={{ all: "unset", cursor: "pointer", background: "var(--cacao)", color: "#fff", borderRadius: 999, padding: "10px 16px", textAlign: "center", fontWeight: 800 }}>Guardar contraseña temporal</button>
                             </form>
                             {isAdmin
-                              ? <form action={setRole}><input type="hidden" name="email" value={u.email} /><input type="hidden" name="role" value="cliente" /><button><Icon n="remove_moderator" />Quitar acceso de administración</button></form>
+                              ? <form action={setRole}><input type="hidden" name="email" value={u.email} /><input type="hidden" name="role" value="publico" /><button><Icon n="remove_moderator" />Quitar acceso de administración</button></form>
                               : <form action={setRole}><input type="hidden" name="email" value={u.email} /><input type="hidden" name="role" value="admin" /><button><Icon n="admin_panel_settings" />Dar acceso de administración</button></form>}
+                            {!isAdmin && (
+                              <form action={setRole}><input type="hidden" name="email" value={u.email} /><input type="hidden" name="role" value={u.role === "familia" ? "publico" : "familia"} />
+                                <button><Icon n={u.role === "familia" ? "groups" : "family_restroom"} />{u.role === "familia" ? "Cambiar a público en general" : "Cambiar a cuenta de familia"}</button></form>
+                            )}
                             <form action={setSuspended}><input type="hidden" name="id" value={u.id} /><input type="hidden" name="suspend" value={s ? "0" : "1"} /><button>{s ? <><Icon n="play_circle" />Reactivar cuenta</> : <><Icon n="pause_circle" />Suspender cuenta</>}</button></form>
                             {!isAdmin && (
                               <form action={deleteUser} className="del">

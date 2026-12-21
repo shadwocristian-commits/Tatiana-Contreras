@@ -16,7 +16,7 @@ export default function NuevaClave() {
     if (pp) return setMsg({ ok: false, t: pp });
     setBusy(true);
     const { error } = await createClient().auth.updateUser({ password: pw });
-    if (!error) await createClient().auth.signOut({ scope: "others" });
+    if (!error) { await createClient().rpc("clear_must_change"); await createClient().auth.signOut({ scope: "others" }); }
     setBusy(false);
     if (error) return setMsg({ ok: false, t: "No se pudo cambiar. El enlace pudo vencer: pide uno nuevo en «Recuperar contraseña»." });
     setDone(true);
