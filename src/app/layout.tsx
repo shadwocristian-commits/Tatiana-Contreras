@@ -1,6 +1,7 @@
 import AutoClose from "@/components/AutoClose";
 import AuthSync from "@/components/AuthSync";
 import SwRegister from "@/components/SwRegister";
+import AvisoMarca from "@/components/AvisoMarca";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL@20..48,400..600,0..1&display=swap" />
       </head>
       <body><AutoClose /><AuthSync /><SwRegister />
+        <AvisoMarca />
         <Header />
         <main>{children}</main>
         <Footer />
