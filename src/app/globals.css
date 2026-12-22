@@ -717,6 +717,7 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
   .band-card b{grid-area:b}.band-card small{grid-area:s}
   .band-card em{grid-area:e;margin:0}
   .ct{grid-template-columns:1fr}
-  .soc-t b.mail{font-size:14px}
+  .soc-t b.mail{font-size:13px;letter-spacing:-.1px}
+  .ct-card{padding:20px 16px}.ct-card .soc-r{padding-right:10px;gap:10px}
   .wa-fab{display:grid;place-items:center;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 }
