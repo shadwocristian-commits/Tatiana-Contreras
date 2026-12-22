@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import Glass from "./Glass";
@@ -12,6 +12,21 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
   const close = () => setOpen(false);
   const path = usePathname();
   const sp = useSearchParams();
+  const spKey = sp.toString();
+  // El menú de Tienda se cierra al cambiar de página, al hacer clic fuera, con Esc o al abrir otro menú.
+  useEffect(() => { setOpen(false); }, [path, spKey]);
+  useEffect(() => {
+    if (!open) return;
+    const click = (e: MouseEvent) => {
+      const t = e.target as Element;
+      if (t.closest("#mega") || t.closest("[aria-controls='mega']")) return;
+      setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("click", click);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("click", click); document.removeEventListener("keydown", key); };
+  }, [open]);
   const inShop = path.startsWith("/tienda") && !path.startsWith("/tienda/productos");
   const area = sp.get("area"), gratis = sp.get("gratis") === "1";
   const onTienda = inShop && !area && !gratis;
