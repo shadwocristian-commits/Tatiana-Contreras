@@ -7,9 +7,15 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
+const SITE = "https://centroconexionesvincorai.vercel.app";
+const DESC = "Fichas, tarjetas y guías de psicología clínica y apoyo de maestra sombra, creadas por una psicóloga. Descarga inmediata.";
 export const metadata: Metadata = {
-  title: { default: "Vincorai", template: "Vincorai" },
-  description: "Fichas, tarjetas y guías de psicología clínica y apoyo de maestra sombra, creadas por una psicóloga. Descarga inmediata.",
+  metadataBase: new URL(SITE),
+  title: { default: "Vincorai, Centro de Conexiones", template: "%s · Vincorai" },
+  description: DESC,
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "Vincorai", locale: "es_PE", title: "Vincorai, Centro de Conexiones", description: DESC, images: [{ url: "/images/logo-vincorai-completo.png" }] },
+  twitter: { card: "summary", title: "Vincorai, Centro de Conexiones", description: DESC, images: ["/images/logo-vincorai-completo.png"] },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FFF8E9" };
