@@ -667,3 +667,56 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
   .rp{display:none}
   .resrow{align-items:flex-start}
 }
+
+/* Redes y contacto v7 */
+:root{--cta:#B85A0A;--ig:linear-gradient(135deg,#F7C65A,#E9892F 55%,#C2410C);--fb:#3B6EA5;--tt:#2B3520}
+.brand-i{display:block;flex:none}
+.soc{display:flex;flex-direction:column;gap:10px}
+.soc-r{display:flex;align-items:center;gap:14px;min-height:58px;padding:7px 14px 7px 8px;border-radius:999px;background:var(--sage-l);color:var(--ink);text-decoration:none;min-width:0}
+.soc-r:hover{background:#E2EAC8}
+.soc-i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;background:var(--cacao)}
+.soc-ig .soc-i{background:var(--ig)}.soc-fb .soc-i{background:var(--fb)}.soc-tt .soc-i{background:var(--tt)}
+.soc-t{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.soc-t b{font-size:15px;font-weight:800}.soc-t small{font-size:14px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.soc-t b.num{font-size:18px}.soc-t b.mail{font-size:15px;white-space:nowrap}
+.soc-tel{background:var(--honey-l)}.soc-tel:hover{background:var(--honey)}
+.soc-tel .soc-i,.soc-mail .soc-i{background:transparent;color:var(--cta)}.soc-mail .soc-i{color:var(--cacao)}
+.ftr-grid{grid-template-columns:1fr .8fr .9fr 1.7fr;gap:28px}
+.ftr-logo{width:190px}
+.promo-tel{margin-left:10px;color:var(--cta);text-decoration:underline;font-weight:800}
+.btn-cta{background:var(--cta);border-color:var(--cta);color:#fff}.btn-cta:hover{background:#8F4308;border-color:#8F4308;color:#fff}
+.btn-cta-o{border-color:var(--cta);color:var(--cta)}.btn-cta-o:hover{background:var(--coral-l);color:#8F4308}
+.band{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;background:linear-gradient(135deg,var(--honey-l),#FAD992);border-radius:28px;padding:32px}
+.band-h{flex:1 1 320px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0}
+.band-h p{margin:0;font-size:18px;max-width:46ch}
+.band-c{flex:2 1 460px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.band-card{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:22px;padding:18px;color:var(--ink);text-decoration:none;min-width:0;border:1px solid var(--line)}
+.band-card:hover{border-color:var(--cacao)}
+.band-card .soc-i{width:52px;height:52px;margin-bottom:8px}
+.band-card b{font-size:18px}.band-card small{font-size:14px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+.band-card em{font-style:normal;font-weight:800;color:var(--cacao);margin-top:6px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:40px 0 56px;align-items:start}
+.ct-lead{font-size:18px;margin:0 0 18px;max-width:48ch}
+.ct-soc .soc-r{background:#fff;border:1px solid var(--line);min-height:72px}
+.ct-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.ct-card h2{font-size:28px}
+.ct-btns{display:flex;flex-wrap:wrap;gap:10px}
+.ct-note{margin:0;font-size:14px}
+.gracias{display:flex;flex-direction:column;gap:6px;background:var(--honey-l);border-radius:18px;padding:14px 16px}
+.gracias b{font-size:16px}.gracias span{font-size:14px;color:var(--muted)}
+.gracias-r{display:flex;gap:10px;margin-top:4px}
+.gracias-r a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--cacao)}
+.gracias-r a.soc-ig{background:var(--ig)}.gracias-r a.soc-fb{background:var(--fb)}.gracias-r a.soc-tt{background:var(--tt)}
+.wa-fab{display:none}
+@media (max-width:860px){
+  .ftr-grid{grid-template-columns:1fr}
+  .band{padding:22px;border-radius:24px}
+  .band-c{grid-template-columns:1fr}
+  .band-card{display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:'i b e' 'i s e';align-items:center;column-gap:14px;row-gap:0;padding:14px 16px}
+  .band-card .soc-i{grid-area:i;margin:0;width:48px;height:48px}
+  .band-card b{grid-area:b}.band-card small{grid-area:s}
+  .band-card em{grid-area:e;margin:0}
+  .ct{grid-template-columns:1fr}
+  .soc-t b.mail{font-size:14px}
+  .wa-fab{display:grid;place-items:center;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+}

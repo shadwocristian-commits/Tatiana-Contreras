@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icons";
+import { RedesLista } from "./Redes";
 
 export default function Footer() {
   return (
@@ -20,9 +21,14 @@ export default function Footer() {
           <div>
             <h3>Información</h3>
             <Link href="/#guia"><Icon n="help" />Cómo funciona</Link>
+            <Link href="/info/contacto"><Icon n="mail" />Contacto</Link>
             <Link href="/info/terminos"><Icon n="gavel" />Términos y condiciones</Link>
             <Link href="/info/privacidad"><Icon n="lock" />Política de privacidad</Link>
             <Link href="/libro-de-reclamaciones"><Icon n="menu_book" />Libro de Reclamaciones</Link>
+          </div>
+          <div>
+            <h3>Síguenos</h3>
+            <RedesLista />
           </div>
         </div>
         <p className="aviso">

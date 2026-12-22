@@ -1,3 +1,4 @@
+import { CONTACTO } from "@/lib/contacto";
 import Link from "next/link";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { getCategorias } from "@/lib/publico";
@@ -22,7 +23,7 @@ export default async function Header() {
   }
   return (
     <>
-      <div className="promo"><Icon n="bolt" />Descarga inmediata<span className="hide-m"> · Materiales para familias y maestras sombra</span></div>
+      <div className="promo"><Icon n="bolt" />Descarga inmediata<span className="hide-m"> · Materiales para familias y maestras sombra</span><a className="promo-tel hide-m" href="/info/contacto">Informes {CONTACTO.telefono}</a></div>
       <header className="hdr" style={{ position: "sticky" }}>
         <div className="wrap hdr-in" style={{ position: "relative" }}>
           <Link href="/" className="brand"><img src="/images/logo-h-1x.png" srcSet="/images/logo-h-1x.png 1x, /images/logo-h-2x.png 2x, /images/logo-h-3x.png 3x" decoding="async" fetchPriority="high" alt="Vincorai, Centro de Conexiones" width={200} height={46} /></Link>

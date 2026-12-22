@@ -5,6 +5,8 @@ import AccessCard from "@/components/AccessCard";
 import AreasTabs, { type AreaItem } from "@/components/AreasTabs";
 import ProductCard from "@/components/ProductCard";
 import { Icon, TherapyIcon } from "@/components/Icons";
+import { Brand } from "@/components/Redes";
+import { CONTACTO } from "@/lib/contacto";
 import type { Category, Product } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -117,6 +119,25 @@ export default async function Home() {
           )}
         </section>
 
+        <section className="sec">
+          <div className="band" aria-labelledby="conecta-t">
+            <div className="band-h">
+              <h2 id="conecta-t" className="sec-t">Conecta con nosotros</h2>
+              <p>{CONTACTO.intro}</p>
+              <a className="btn btn-cta" href={CONTACTO.wa} target="_blank" rel="noopener noreferrer"><Brand n="wa" size={22} />Informes: {CONTACTO.telefono}</a>
+            </div>
+            <div className="band-c">
+              {CONTACTO.redes.map((r) => (
+                <a key={r.id} className={`band-card soc-${r.id}`} href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre}: ${r.usuario} (se abre en otra pestaña)`}>
+                  <span className="soc-i"><Brand n={r.id} size={26} /></span>
+                  <b>{r.nombre}</b>
+                  <small>{r.usuario}</small>
+                  <em>Seguir</em>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </>
   );

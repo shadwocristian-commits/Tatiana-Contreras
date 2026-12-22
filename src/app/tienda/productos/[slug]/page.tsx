@@ -10,6 +10,7 @@ import ReviewForm from "@/components/ReviewForm";
 import SaveButton from "@/components/SaveButton";
 import ShareButton from "@/components/ShareButton";
 import { Icon } from "@/components/Icons";
+import { RedesFranja } from "@/components/Redes";
 import type { Product, Review } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -110,6 +111,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
             <SaveButton slug={p.slug} title={p.title} variant="full" />
           </div>
           <ShareButton title={p.title} />
+          {owned && <RedesFranja />}
           <p style={{ lineHeight: 1.7, whiteSpace: "pre-line", margin: 0 }}>{p.description}</p>
           <div className="facts">
             <div className="fact" style={{ background: "var(--sage-l)" }}><i aria-hidden><Icon n="picture_as_pdf" /></i><div><b>{p.format || "PDF"}</b><span>imprimible en A4</span></div></div>
