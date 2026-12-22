@@ -31,7 +31,7 @@ export default function NuevaCuenta() {
         <label className="af-chk" style={{ margin: "14px 0" }}><input type="checkbox" name="must" defaultChecked /> Pedir cambio de clave al primer ingreso</label>
         {state.error && <div className="adm-msg err" role="alert">{state.error}</div>}
         <button className="btn btn-pri" style={{ color: "#fff" }} disabled={pending || !type}>{pending ? "Creando…" : "Crear cuenta"}</button>
-        <p style={{ fontSize: 13, color: "var(--muted)", marginBottom: 0 }}>La clave temporal se genera sola y se muestra una sola vez.</p>
+        <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 0 }}>La clave temporal se genera sola y se muestra una sola vez.</p>
       </form>
       {ok && (
         <section className="adm-c" style={{ flex: "1 1 340px", background: "var(--sage-l)" }} aria-live="polite">

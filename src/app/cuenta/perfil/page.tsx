@@ -73,7 +73,7 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<{
         <button className="btn btn-pri" style={{ justifySelf: "start", color: "#fff" }}>Guardar cambios</button>
       </form>
       <form id="entrega" action={saveDelivery} className="box" style={{ display: "grid", gap: 14, marginTop: 16 }}>
-        <h3 style={{ fontSize: 20 }}>Datos de entrega</h3>
+        <h3 style={{ fontSize: 22 }}>Datos de entrega</h3>
         <p style={{ color: "var(--muted)", margin: 0, fontSize: 14 }}>Por ahora son opcionales. Los usaremos solo para gestionar tus pedidos y entregas. Solo tú puedes verlos y puedes borrarlos cuando quieras.</p>
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,2fr)", gap: 12 }}>
           <label className="field">Documento<select name="doc_tipo" defaultValue={d?.doc_tipo ?? "DNI"}><option>DNI</option><option>CE</option><option>Pasaporte</option></select></label>
@@ -93,11 +93,11 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<{
         </div>
       </form>
       <div className="box" style={{ marginTop: 16, display: "grid", gap: 10 }}>
-        <h3 style={{ fontSize: 20 }}>Seguridad</h3>
+        <h3 style={{ fontSize: 22 }}>Seguridad</h3>
         <Link className="btn" href="/cuenta/recuperar" style={{ justifySelf: "start" }}><Icon n="lock_reset" />&nbsp;Cambiar mi contraseña</Link>
       </div>
       <div className="box" style={{ marginTop: 16 }}>
-        <h3 style={{ fontSize: 20 }}>Tus datos</h3>
+        <h3 style={{ fontSize: 22 }}>Tus datos</h3>
         <p style={{ color: "var(--muted)", marginBottom: 0 }}>
           Cuenta creada el {p?.created_at ? new Date(p.created_at).toLocaleDateString("es-PE") : "—"}. Términos aceptados el {p?.terms_accepted_at ? new Date(p.terms_accepted_at).toLocaleDateString("es-PE") : "—"}.
           Puedes corregir tu nombre aquí. Para acceder a tus datos, oponerte a su uso o pedir la eliminación de tu cuenta (derechos ARCO), escríbenos y respondemos en un plazo legal. Revisa la <Link href="/info/privacidad" style={{ textDecoration: "underline" }}>política de privacidad</Link>.

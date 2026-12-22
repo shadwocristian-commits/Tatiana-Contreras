@@ -53,8 +53,8 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
           </details>
         ) : (
           <>
-            <Link className="btn hide-m" href="/registro" style={{ minHeight: 44 }}>Crear cuenta</Link>
-            <Link className="btn btn-pri" href="/ingresar" style={{ minHeight: 44, color: "#fff" }}>Ingresar</Link>
+            <Link className="btn hide-m" href="/registro" style={{ minHeight: 46 }}>Crear cuenta</Link>
+            <Link className="btn btn-pri" href="/ingresar" style={{ minHeight: 46, color: "#fff" }}>Ingresar</Link>
           </>
         )}
       </div>
@@ -64,7 +64,7 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
             {terapias}
             {areas}
             <div className="mega-promo">
-              <h3 style={{ fontSize: 24 }}>Materiales gratis</h3>
+              <h3 style={{ fontSize: 22 }}>Materiales gratis</h3>
               <span style={{ fontSize: 14 }}>Descarga y prueba los materiales sin costo.</span>
               <Link className="btn btn-pri" href="/tienda?gratis=1" onClick={close} style={{ alignSelf: "flex-start", color: "#fff" }}>Ver gratis</Link>
             </div>

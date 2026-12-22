@@ -31,7 +31,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
     return (
       <div className="wrap" style={{ padding: "48px 0" }}>
         <div className="box" style={{ maxWidth: 560 }}>
-          <h1 style={{ fontSize: 34 }}>Material no disponible</h1>
+          <h1 style={{ fontSize: 40 }}>Material no disponible</h1>
           <p>Este material no existe o es solo para cuentas de familia. Si eres familia, entra con tu cuenta de familia.</p>
           <Link className="btn btn-pri" href="/ingresar" style={{ color: "#fff" }}>Ingresar</Link>{" "}
           <Link className="btn" href="/tienda">Ver materiales</Link>
@@ -135,7 +135,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
       </section>
       {related.length > 0 && (
         <section className="sec sec-rel">
-          <h2 className="big" style={{ fontSize: 34, marginBottom: 16 }}>Más materiales</h2>
+          <h2 className="big" style={{ fontSize: 40, marginBottom: 16 }}>Más materiales</h2>
           <div className="grid3" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
             {related.map((r) => <ProductCard key={r.id} p={r} payments={payments} />)}
           </div>

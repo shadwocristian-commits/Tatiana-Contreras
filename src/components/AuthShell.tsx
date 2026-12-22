@@ -6,7 +6,7 @@ export default function AuthShell({ initial, next }: { initial: "ingresar" | "re
     <div className="auth">
       <section className="auth-g" aria-label="Cómo funciona la tienda">
         <div className="halo"><img src="/images/guia.png" alt="Guía virtual de Vincorai" /></div>
-        <h2>Materiales para terapia, listos para usar</h2>
+        <h1>Materiales para terapia, listos para usar</h1>
         <div className="bubble">¡Hola! Soy tu guía. Te acompaño paso a paso por la tienda.</div>
         <ol>
           <li><Icon n="search" />Elige entre 6 tipos de terapia</li>

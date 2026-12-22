@@ -24,20 +24,23 @@ export function tone(slug: string) {
 }
 
 export default function ProductCard({ p, payments }: { p: Product; payments: boolean }) {
+  const fam = p.audience === "familia";
+  const label = p.status === "agotado" ? "Agotado" : p.section === "sombra" ? "Maestra sombra" : AREA_LABEL[p.area];
   return (
-    <article className={"card" + (p.status === "agotado" ? " is-out" : "")}>
+    <article className={"card pc" + (p.status === "agotado" ? " is-out" : "")}>
+      <Link className="pc-full" href={`/tienda/productos/${p.slug}`} aria-label={`Ver material: ${p.title}`} />
       <div className={`thumb ${tone(p.slug)}${p.cover_url ? " has-img" : ""}`}>
-        {p.cover_url && <><img className="fg" src={p.cover_url} alt={`Portada de ${p.title}`} loading="lazy" decoding="async" /></>}
-        <span className="tag">{p.status === "agotado" ? "Agotado" : p.section === "sombra" ? "Maestra sombra" : AREA_LABEL[p.area]}</span>
-        <span className="tag" style={{ background: "var(--ink)", color: "#fff" }}>{p.format}</span>
-        <AudienceBadge a={p.audience} />
+        {p.cover_url && <img className="fg" src={p.cover_url} alt={`Portada de ${p.title}`} loading="lazy" decoding="async" />}
       </div>
       <div className="card-b">
+        <div className="pc-meta">
+          <b>{label}</b>
+          <span className={`mini ${fam ? "m-par" : "m-pub"}`}><Icon n={fam ? "family_restroom" : "groups"} />{fam ? "Solo familias" : "Público general"}</span>
+        </div>
         <h3>{p.title}</h3>
-        <RatingLine p={p} />
         <div className="row">
-          <b style={{ fontSize: 18 }}>{priceLabel(p, payments)}</b>
-          <Link className="btn btn-pri" href={`/tienda/productos/${p.slug}`} style={{ minHeight: 44, color: "#fff" }}>Ver material</Link>
+          <span><b className="pc-price">{priceLabel(p, payments)}</b> <small>· {p.format}</small></span>
+          {p.rating_count > 0 && <RatingLine p={p} />}
         </div>
       </div>
     </article>

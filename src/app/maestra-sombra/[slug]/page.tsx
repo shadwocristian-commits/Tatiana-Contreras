@@ -27,7 +27,7 @@ export default async function AreaSombra({ params }: { params: Promise<{ slug: s
   return (
     <div className="wrap">
       <div style={{ padding: "28px 0 0", fontSize: 14 }}><Link href="/">Inicio</Link> / <Link href="/maestra-sombra">Maestra sombra</Link> / <b>{area.name}</b></div>
-      <h1 style={{ fontSize: 48, marginTop: 8, display: "flex", gap: 12, alignItems: "center" }}><Icon n={area.icon} size={44} />{area.name}</h1>
+      <h1 style={{ fontSize: 56, marginTop: 8, display: "flex", gap: 12, alignItems: "center" }}><Icon n={area.icon} size={44} />{area.name}</h1>
       <p className="lead">{area.blurb}</p>
       {products.length === 0 ? (
         <div className="box">Pronto habrá materiales en esta área. <Link href="/maestra-sombra" style={{ fontWeight: 800 }}>Ver otras áreas</Link></div>

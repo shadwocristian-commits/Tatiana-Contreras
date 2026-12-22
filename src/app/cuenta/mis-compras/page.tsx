@@ -21,7 +21,7 @@ export default async function MisCompras({ searchParams }: { searchParams: Promi
   const rows = (data ?? []) as unknown as Row[];
   return (
     <div className="wrap" style={{ padding: "28px 28px 56px" }}>
-      <h1 style={{ fontSize: 44 }}>Mis materiales</h1>
+      <h1 style={{ fontSize: 40 }}>Mis materiales</h1>
       {aviso && <div className="msg msg-err" role="alert" style={{ marginTop: 14 }}><Icon n="info" />{aviso.slice(0, 160)}</div>}
       {rows.length === 0 ? (
         <div className="box">Aún no tienes materiales. <Link href="/tienda" style={{ fontWeight: 800 }}>Explorar la tienda</Link></div>

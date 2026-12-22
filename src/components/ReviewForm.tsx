@@ -9,7 +9,7 @@ export default function ReviewForm({ productId, slug }: { productId: string; slu
     <form action={action} style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 640 }}>
       <input type="hidden" name="product_id" value={productId} />
       <input type="hidden" name="slug" value={slug} />
-      <h3 style={{ fontSize: 24 }}>Deja tu comentario</h3>
+      <h3 style={{ fontSize: 22 }}>Deja tu comentario</h3>
       <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", gap: 16, flexWrap: "wrap" }}>
         <legend style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>Tu calificación</legend>
         {[5, 4, 3, 2, 1].map((n) => (

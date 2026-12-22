@@ -18,7 +18,7 @@ export default async function MaestraSombra() {
       <div style={{ padding: "28px 0 0", fontSize: 14 }}><Link href="/">Inicio</Link> / <b>Maestra sombra</b></div>
       <section className="sec">
         <span className="pill pill-honey" style={{ alignSelf: "flex-start" }}><Icon n="diversity_1" />Maestra sombra</span>
-        <h1 style={{ fontSize: 48, marginTop: 8 }}>Elige el área</h1>
+        <h1 style={{ fontSize: 56, marginTop: 8 }}>Elige el área</h1>
         <p className="lead" style={{ maxWidth: 620 }}>Materiales para acompañar a niños y niñas en el aula y en casa. Toca un área para ver sus materiales.{kind === "visitante" && <> Algunos son solo para familias: <Link href="/registro" style={{ fontWeight: 800 }}>crea tu cuenta</Link>.</>}</p>
         <div className="tiles">
           {areas.map((a) => {

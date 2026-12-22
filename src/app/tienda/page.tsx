@@ -39,8 +39,8 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
 
   return (
     <div className="wrap">
-      <div style={{ padding: "28px 0 0", fontSize: 14 }}><Link href="/">Inicio</Link> / <b>Tienda</b></div>
-      <h1 style={{ fontSize: 48, marginTop: 8 }}>Materiales</h1>
+      <div className="crumb"><Link href="/">Inicio</Link> / <b>Tienda</b></div>
+      <h1 style={{ fontSize: 56, marginTop: 8 }}>Materiales</h1>
       <div className="shop">
         <aside className="filters" aria-label="Filtros">
           <h3>Sección</h3>
@@ -55,18 +55,30 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
           <Link className={sp.gratis === "1" ? "on" : ""} href={href({ gratis: sp.gratis === "1" ? undefined : "1" })}>Solo gratis</Link>
         </aside>
         <section className="catalog">
-          <form action="/tienda" style={{ display: "flex", gap: 10, marginBottom: 18, flexWrap: "wrap" }} role="search">
-            {sp.seccion && <input type="hidden" name="seccion" value={sp.seccion} />}
-            <label htmlFor="q" style={{ position: "absolute", left: -9999 }}>Buscar</label>
-            <div className="searchbar" style={{ flex: 1, minWidth: 240 }}>
-              <input id="q" name="q" defaultValue={sp.q} placeholder="Buscar por tema o título" />
-              <button className="btn btn-pri" style={{ minHeight: 44 }}>Buscar</button>
-            </div>
-          </form>
+          <nav className="chips-m" aria-label="Filtros rápidos">
+            <Link className={!sp.seccion && !sp.cat && !sp.gratis ? "on" : ""} href="/tienda">Todas</Link>
+            <Link className={sp.seccion === "terapia" ? "on" : ""} href={href({ seccion: "terapia", area: undefined })}>Terapia</Link>
+            <Link className={sp.seccion === "sombra" ? "on" : ""} href={href({ seccion: "sombra", area: undefined })}>Maestra sombra</Link>
+            {categories.map((c) => (
+              <Link key={c.slug} className={sp.cat === c.slug ? "on" : ""} href={href({ cat: sp.cat === c.slug ? undefined : c.slug })}>{c.name}</Link>
+            ))}
+            <Link className={sp.gratis === "1" ? "on" : ""} href={href({ gratis: sp.gratis === "1" ? undefined : "1" })}>Solo gratis</Link>
+          </nav>
+          <div className="tool">
+            <form action="/tienda" role="search" className="tool-s">
+              {sp.seccion && <input type="hidden" name="seccion" value={sp.seccion} />}
+              <label htmlFor="q" style={{ position: "absolute", left: -9999 }}>Buscar</label>
+              <div className="searchbar">
+                <input id="q" name="q" defaultValue={sp.q} placeholder="Buscar por tema o título" />
+                <button className="btn btn-pri" style={{ minHeight: 46 }}>Buscar</button>
+              </div>
+            </form>
+            <span className="tool-n">{products.length} {products.length === 1 ? "material" : "materiales"}</span>
+          </div>
           {products.length === 0 && locked === 0 ? (
             <div className="box">No encontramos materiales con esos filtros. <Link href="/tienda" style={{ fontWeight: 800 }}>Ver todos</Link></div>
           ) : (
-            <div className="grid3" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
+            <div className="grid3 grid-shop">
               {products.map((p) => <ProductCard key={p.id} p={p} payments={payments} />)}
               {Array.from({ length: locked }, (_, i) => <LockedCard key={`l${i}`} kind={kind === "visitante" ? "visitante" : "publico"} />)}
             </div>

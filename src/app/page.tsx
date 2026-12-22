@@ -2,20 +2,19 @@ import Link from "next/link";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { getAreasSombra, getCategorias, getPagosActivos } from "@/lib/publico";
 import AccessCard from "@/components/AccessCard";
+import AreasTabs, { type AreaItem } from "@/components/AreasTabs";
 import ProductCard from "@/components/ProductCard";
 import { Icon, TherapyIcon } from "@/components/Icons";
 import type { Category, Product } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-const TONES = ["t-sage", "t-honey", "t-sky", "t-coral", "t-sage", "t-honey"];
-
 export default async function Home() {
   const sb = await createClient();
   const [user, payments, { data }, cats, { data: all }, areasSombra] = await Promise.all([
     getUser(),
     getPagosActivos(),
-    sb.from("products").select("*").eq("is_published", true).order("created_at", { ascending: false }).limit(3),
+    sb.from("products").select("*").eq("is_published", true).order("created_at", { ascending: false }).limit(4),
     getCategorias(),
     sb.from("products").select("category_id").eq("is_published", true),
     getAreasSombra(),
@@ -25,6 +24,12 @@ export default async function Home() {
   const counts = new Map<string, number>();
   (all ?? []).forEach((r: { category_id: string | null }) => r.category_id && counts.set(r.category_id, (counts.get(r.category_id) ?? 0) + 1));
   const total = all?.length ?? 0;
+
+  const terapiaItems: AreaItem[] = categories.map((c) => {
+    const n = counts.get(c.id) ?? 0;
+    return { href: `/tienda?cat=${c.slug}`, name: c.name, sub: n === 0 ? "Pronto" : `${n} ${n === 1 ? "material" : "materiales"}`, icon: <TherapyIcon slug={c.slug} />, soon: n === 0 };
+  });
+  const sombraItems: AreaItem[] = areasSombra.map((a) => ({ href: `/maestra-sombra/${a.slug}`, name: a.name, sub: a.blurb, icon: <Icon n={a.icon} size={34} /> }));
 
   return (
     <>
@@ -37,12 +42,22 @@ export default async function Home() {
             <form className="searchbar" action="/tienda" role="search">
               <label htmlFor="q" style={{ position: "absolute", left: -9999 }}>Buscar materiales</label>
               <input id="q" name="q" placeholder="Busca: lenguaje, atención, conducta…" />
-              <button className="btn btn-pri" style={{ minHeight: 44 }}>Buscar</button>
+              <button className="btn btn-pri" style={{ minHeight: 46 }}>Buscar</button>
             </form>
+            <div className="quick" aria-label="Atajos por área">
+              {categories.slice(0, 4).map((c) => (
+                <Link key={c.slug} href={`/tienda?cat=${c.slug}`}>{c.name.replace(/^(Estimulación de|Terapia de|Modificación de|Terapia)\s+/i, "").replace(/^Atención y Concentración$/i, "Atención")}</Link>
+              ))}
+            </div>
+            <div className="trust-line">
+              <span><Icon n="bolt" />Descarga inmediata</span>
+              <span><Icon n="picture_as_pdf" />PDF para A4</span>
+              <span><Icon n="redeem" />Gratis por ahora</span>
+            </div>
           </div>
           {user ? (
             <section className="access" aria-label="Tu cuenta">
-              <h2 style={{ fontSize: 30 }}>Qué bueno verte de nuevo</h2>
+              <h2 style={{ fontSize: 28 }}>Qué bueno verte de nuevo</h2>
               <p style={{ margin: 0 }}>Tus materiales están listos para descargar cuando los necesites.</p>
               <Link className="btn btn-pri" href="/cuenta/mis-compras" style={{ color: "#fff" }}>Ir a mis materiales</Link>
               <Link className="btn" href="/tienda">Seguir explorando</Link>
@@ -53,34 +68,7 @@ export default async function Home() {
         </section>
 
         <section className="sec" id="terapias">
-          <div className="sec-h"><h2 className="sec-t">Elige tu tipo de terapia</h2><Link href="/tienda" style={{ fontWeight: 800 }}>Ver todo →</Link></div>
-          <div className="tiles">
-            {categories.map((c, i) => {
-              const n = counts.get(c.id) ?? 0;
-              return (
-                <Link key={c.slug} href={`/tienda?cat=${c.slug}`} className={`tile ${TONES[i % TONES.length]}`}>
-                  <span className="ic"><TherapyIcon slug={c.slug} /></span>
-                  <h3 style={{ marginTop: 74 }}>{c.name}</h3>
-                  <span>{n === 0 ? "Pronto" : `${n} ${n === 1 ? "material" : "materiales"}`}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-
-      <div className="wrap">
-        <section className="sec" id="maestra-sombra">
-          <div className="sec-h"><h2 className="sec-t">Maestra sombra</h2><Link href="/maestra-sombra" style={{ fontWeight: 800 }}>Ver áreas →</Link></div>
-          <div className="tiles">
-            {areasSombra.map((a) => (
-              <Link key={a.slug} href={`/maestra-sombra/${a.slug}`} className={`tile ${a.tone}`}>
-                <span className="ic"><Icon n={a.icon} size={34} /></span>
-                <h3 style={{ marginTop: 74 }}>{a.name}</h3>
-                <span>{a.blurb}</span>
-              </Link>
-            ))}
-          </div>
+          <AreasTabs terapia={terapiaItems} sombra={sombraItems} />
         </section>
       </div>
 
@@ -93,35 +81,28 @@ export default async function Home() {
           <div style={{ flex: "1 1 560px" }}>
             <h2 className="sec-t" style={{ marginBottom: 16 }}>Cómo usar la tienda</h2>
             <div className="steps" style={{ flex: "none" }}>
-              <div className="step"><b className="n"><Icon n="search" /></b><h3>Elige tu terapia</h3><span>Busca por tipo de terapia o por área.</span></div>
+              <div className="step"><b className="n"><Icon n="search" /></b><h3>Elige tu área</h3><span>Por tipo de terapia o por área de aprendizaje.</span></div>
               <div className="step"><b className="n"><Icon n="person_add" /></b><h3>Crea tu cuenta</h3><span>Es gratis y toma un minuto.</span></div>
-              <div className="step"><b className="n"><Icon n="download" /></b><h3>Obtén y descarga</h3><span>Tu material al instante, en PDF.</span></div>
-              <div className="step"><b className="n"><Icon n="star" /></b><h3>Opina</h3><span>Cuéntanos cómo te funcionó.</span></div>
+              <div className="step"><b className="n"><Icon n="download" /></b><h3>Descarga e imprime</h3><span>PDF listo para A4, al instante.</span></div>
             </div>
+            <p className="facts-line" aria-label="La tienda en cifras">
+              <span><b>{total}</b>{total === 1 ? "material" : "materiales"}</span>
+              <span><b>{categories.length}</b>tipos de terapia</span>
+              <span><b>PDF</b>para A4</span>
+              <span><b>Gratis</b>por ahora</span>
+            </p>
           </div>
         </div>
       </section>
 
       <div className="wrap">
-        <section className="stats" aria-label="La tienda en cifras">
-          <div><Icon n="inventory_2" /><b>{total}</b><span>{total === 1 ? "material listo" : "materiales listos"}</span></div>
-          <div><Icon n="picture_as_pdf" /><b>PDF</b><span>imprimibles en A4</span></div>
-          <div><Icon n="extension" /><b>{categories.length}</b><span>tipos de terapia</span></div>
-          <div><Icon n="redeem" /><b>Gratis</b><span>por ahora</span></div>
-        </section>
-
         <section className="sec">
           <div className="sec-h"><h2 className="sec-t">Lo más nuevo</h2><Link href="/tienda" style={{ fontWeight: 800 }}>Ver todo</Link></div>
           {products.length === 0 ? <p>Pronto habrá nuevos materiales.</p> : (
-            <div className="grid3">{products.map((p) => <ProductCard key={p.id} p={p} payments={payments} />)}</div>
+            <div className="grid4">{products.map((p) => <ProductCard key={p.id} p={p} payments={payments} />)}</div>
           )}
         </section>
 
-        <section className="sec trust">
-          <div className="box"><span className="bx"><Icon n="bolt" /></span><h3 style={{ fontSize: 22 }}>Descarga inmediata</h3><p style={{ marginBottom: 0 }}>Obtienes el archivo al instante, sin esperas.</p></div>
-          <div className="box"><span className="bx"><Icon n="verified_user" /></span><h3 style={{ fontSize: 22 }}>Hechos por una psicóloga</h3><p style={{ marginBottom: 0 }}>Cada material pasa por una revisión profesional.</p></div>
-          <div className="box"><span className="bx"><Icon n="cloud_download" /></span><h3 style={{ fontSize: 22 }}>Tu cuenta, tus descargas</h3><p style={{ marginBottom: 0 }}>Vuelve a descargar tus materiales cuando quieras.</p></div>
-        </section>
       </div>
     </>
   );
