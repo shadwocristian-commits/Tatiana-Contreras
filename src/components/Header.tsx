@@ -25,7 +25,7 @@ export default async function Header() {
       <div className="promo"><Icon n="bolt" />Descarga inmediata<span className="hide-m"> · Materiales para familias y maestras sombra</span></div>
       <header className="hdr" style={{ position: "sticky" }}>
         <div className="wrap hdr-in" style={{ position: "relative" }}>
-          <Link href="/" className="brand"><img src="/images/logo-vincorai.png" alt="Vincorai, Centro de Conexiones" width={200} height={46} /></Link>
+          <Link href="/" className="brand"><img src="/images/logo-h-1x.png" srcSet="/images/logo-h-1x.png 1x, /images/logo-h-2x.png 2x, /images/logo-h-3x.png 3x" decoding="async" fetchPriority="high" alt="Vincorai, Centro de Conexiones" width={200} height={46} /></Link>
           <Suspense fallback={null}><NavMenu cats={(cats ?? []) as Category[]} loggedIn={!!user} admin={admin} name={name} /></Suspense>
         </div>
       </header>

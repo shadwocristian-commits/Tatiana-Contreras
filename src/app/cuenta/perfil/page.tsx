@@ -99,7 +99,7 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<{
       <div className="box" style={{ marginTop: 16 }}>
         <h3 style={{ fontSize: 22 }}>Tus datos</h3>
         <p style={{ color: "var(--muted)", marginBottom: 0 }}>
-          Cuenta creada el {p?.created_at ? new Date(p.created_at).toLocaleDateString("es-PE") : "—"}. Términos aceptados el {p?.terms_accepted_at ? new Date(p.terms_accepted_at).toLocaleDateString("es-PE") : "—"}.
+          Cuenta creada el {p?.created_at ? new Date(p.created_at).toLocaleDateString("es-PE") : "sin fecha"}. Términos aceptados el {p?.terms_accepted_at ? new Date(p.terms_accepted_at).toLocaleDateString("es-PE") : "sin fecha"}.
           Puedes corregir tu nombre aquí. Para acceder a tus datos, oponerte a su uso o pedir la eliminación de tu cuenta (derechos ARCO), escríbenos y respondemos en un plazo legal. Revisa la <Link href="/info/privacidad" style={{ textDecoration: "underline" }}>política de privacidad</Link>.
         </p>
       </div>

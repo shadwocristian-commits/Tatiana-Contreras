@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AREA_LABEL, type Product } from "@/lib/types";
 import { Icon } from "@/components/Icons";
 import { priceLabel } from "@/lib/pagos";
+import SaveButton from "@/components/SaveButton";
 
 export function Stars({ value }: { value: number }) {
   const n = Math.round(value);
@@ -31,6 +32,7 @@ export default function ProductCard({ p, payments }: { p: Product; payments: boo
       <Link className="pc-full" href={`/tienda/productos/${p.slug}`} aria-label={`Ver material: ${p.title}`} />
       <div className={`thumb ${tone(p.slug)}${p.cover_url ? " has-img" : ""}`}>
         {p.cover_url && <img className="fg" src={p.cover_url} alt={`Portada de ${p.title}`} loading="lazy" decoding="async" />}
+        <SaveButton slug={p.slug} title={p.title} />
       </div>
       <div className="card-b">
         <div className="pc-meta">

@@ -9,7 +9,7 @@ export default function BottomNav({ loggedIn, admin }: { loggedIn: boolean; admi
   const items = [
     { href: "/", label: "Inicio", ico: "home", on: path === "/" },
     { href: "/tienda", label: "Tienda", ico: "storefront", on: path.startsWith("/tienda") },
-    { href: "/#guia", label: "Guía", ico: "auto_awesome", on: false },
+    { href: "/guia", label: "Guía", ico: "auto_awesome", on: path.startsWith("/guia") },
     loggedIn
       ? { href: admin ? "/admin" : "/cuenta/mis-compras", label: admin ? "Panel" : "Mis materiales", ico: "inventory_2", on: path.startsWith("/cuenta") }
       : { href: "/ingresar", label: "Cuenta", ico: "account_circle", on: path.startsWith("/ingresar") || path.startsWith("/registro") },

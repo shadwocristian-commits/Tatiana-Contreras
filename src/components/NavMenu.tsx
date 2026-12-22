@@ -38,7 +38,7 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
         <Link className={`navb${inShop && area === "clinica" ? " on" : ""}`} href="/tienda?area=clinica" onClick={close}><Icon n="psychology" />Clínica</Link>
         <Link className={`navb${path.startsWith("/maestra-sombra") ? " on" : ""}`} href="/maestra-sombra" onClick={close}><Icon n="diversity_1" />Maestra sombra</Link>
         <Link className={`navb${inShop && gratis ? " on" : ""}`} href="/tienda?gratis=1" onClick={close}><Icon n="redeem" />Gratis</Link>
-        <Link className="navb" href="/#guia" onClick={close}><Icon n="help" />Cómo funciona</Link>
+        <Link className={`navb${path.startsWith("/guia") ? " on" : ""}`} href="/guia" onClick={close}><Icon n="auto_awesome" />Tu guía</Link>
       </Glass>
       <div className="actions">
         {loggedIn ? (

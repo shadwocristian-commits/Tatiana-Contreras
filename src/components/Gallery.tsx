@@ -22,7 +22,7 @@ export default function Gallery({ images, title, alts }: { images: string[]; tit
           {images.map((u, k) => (
             <div className="gal-s" key={u}>
               <img className="bg" src={u} alt="" aria-hidden draggable={false} loading={k === 0 ? "eager" : "lazy"} decoding="async" />
-              <img className="fg" onLoad={(e) => { const t = e.currentTarget; if (!rt[k] && t.naturalHeight) setRt((a) => { const b = [...a]; b[k] = t.naturalWidth / t.naturalHeight; return b; }); }} src={u} alt={alts?.[k] || `${title} — imagen ${k + 1} de ${n}`} draggable={false}
+              <img className="fg" onLoad={(e) => { const t = e.currentTarget; if (!rt[k] && t.naturalHeight) setRt((a) => { const b = [...a]; b[k] = t.naturalWidth / t.naturalHeight; return b; }); }} src={u} alt={alts?.[k] || `${title}, imagen ${k + 1} de ${n}`} draggable={false}
                 loading={k === 0 ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : "auto"} decoding="async" />
             </div>
           ))}

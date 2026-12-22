@@ -48,7 +48,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                 const isMe = u.id === user?.id, isAdmin = u.role === "admin", s = susp(u);
                 return (
                   <tr key={u.id}>
-                    <td><span style={{ display: "flex", gap: 10, alignItems: "center" }}><span className="adm-av">{(u.full_name || u.email)[0]?.toUpperCase()}</span><b>{u.full_name || "—"}</b></span></td>
+                    <td><span style={{ display: "flex", gap: 10, alignItems: "center" }}><span className="adm-av">{(u.full_name || u.email)[0]?.toUpperCase()}</span><b>{u.full_name || "Sin nombre"}</b></span></td>
                     <td>{u.email}</td>
                     <td><span className={`adm-st ${isAdmin ? "warn" : ""}`}>{ACCOUNT_LABEL[u.role] ?? u.role}</span></td>
                     <td><span className={`adm-st ${s ? "bad" : u.confirmed ? "ok" : "warn"}`}>{s ? "Suspendida" : u.confirmed ? "Activa" : "Sin confirmar"}</span></td>

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Icon } from "@/components/Icons";
 import { pathFromUrl } from "@/lib/img";
 
-export type Fila = { id: string; title: string; status: "publicado" | "borrador" | "agotado" | "archivado"; is_free: boolean; price_cents: number; area: string; audience?: string; section?: string; cover_url: string | null; gallery: string[] | null; file_path: string | null; created_by?: string | null; autor?: string; categories: { name: string } | null };
+export type Fila = { id: string; title: string; status: "publicado" | "borrador" | "agotado" | "archivado"; is_free: boolean; price_cents: number; area: string; audience?: string; section?: string; cover_url: string | null; gallery: string[] | null; file_path: string | null; age_range?: string | null; created_by?: string | null; autor?: string; categories: { name: string } | null };
 
 const TABS = [["todos", "Todos"], ["publicado", "Publicados"], ["borrador", "Borradores"], ["agotado", "Agotados"], ["archivado", "Archivados"]] as const;
 const LABEL: Record<string, string> = { publicado: "Publicado", borrador: "Borrador", agotado: "Agotado", archivado: "Archivado" };
@@ -71,6 +71,7 @@ export default function MaterialesLista({ rows }: { rows: Fila[] }) {
     router.refresh();
   }
 
+  const faltan = (r: Fila) => [!r.cover_url && "portada", !r.file_path && "PDF", !r.age_range && "edad"].filter(Boolean) as string[];
   const menuRow = rows.find((r) => r.id === menu) ?? null;
   const Item = ({ icon, label, hint, onClick, danger }: { icon: string; label: string; hint?: string; onClick: () => void; danger?: boolean }) => (
     <button type="button" className={"ml-i" + (danger ? " dg" : "")} onClick={onClick}><Icon n={icon} /><span>{label}{hint && <small>{hint}</small>}</span></button>
@@ -100,9 +101,9 @@ export default function MaterialesLista({ rows }: { rows: Fila[] }) {
               {shown.map((p) => (
                 <tr key={p.id}>
                   <td><input type="checkbox" aria-label={`Seleccionar ${p.title}`} checked={sel.has(p.id)} onChange={() => toggle(p.id)} /></td>
-                  <td><b>{p.title}</b> <span className={`mini ${p.audience === "familia" ? "m-par" : "m-pub"}`}><Icon n={p.audience === "familia" ? "family_restroom" : "groups"} />{p.audience === "familia" ? "Solo familias" : "Público"}</span>{p.section === "sombra" && <> <span className="mini m-pub"><Icon n="diversity_1" />Maestra sombra</span></>}<small className="ml-meta">{[p.categories?.name, p.autor, p.is_free || p.price_cents === 0 ? "Gratis" : `S/ ${(p.price_cents / 100).toFixed(2)}`].filter(Boolean).join(" · ")}</small></td>
-                  <td className="hm">{p.categories?.name ?? "—"}</td>
-                  <td className="hm">{p.autor ?? "—"}</td>
+                  <td><b>{p.title}</b> <span className={`mini ${p.audience === "familia" ? "m-par" : "m-pub"}`}><Icon n={p.audience === "familia" ? "family_restroom" : "groups"} />{p.audience === "familia" ? "Solo familias" : "Público"}</span>{p.section === "sombra" && <> <span className="mini m-pub"><Icon n="diversity_1" />Maestra sombra</span></>}{p.status !== "archivado" && faltan(p).length > 0 && <span className="mini m-warn" title="Completa estos datos antes de publicar"><Icon n="warning" />Falta {faltan(p).join(", ")}</span>}<small className="ml-meta">{[p.categories?.name, p.autor, p.is_free || p.price_cents === 0 ? "Gratis" : `S/ ${(p.price_cents / 100).toFixed(2)}`].filter(Boolean).join(" · ")}</small></td>
+                  <td className="hm">{p.categories?.name ?? "Sin dato"}</td>
+                  <td className="hm">{p.autor ?? "Sin dato"}</td>
                   <td className="hm">{p.is_free || p.price_cents === 0 ? "Gratis" : `S/ ${(p.price_cents / 100).toFixed(2)}`}</td>
                   <td><span className={`adm-st st-${p.status}`}>{LABEL[p.status]}</span></td>
                   <td style={{ whiteSpace: "nowrap", textAlign: "right", position: "relative" }}>

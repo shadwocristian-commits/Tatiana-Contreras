@@ -98,6 +98,7 @@ export default async function Home() {
               <div className="step"><b className="n"><Icon n="person_add" /></b><h3>Crea tu cuenta</h3><span>Es gratis y toma un minuto.</span></div>
               <div className="step"><b className="n"><Icon n="download" /></b><h3>Descarga e imprime</h3><span>PDF listo para A4, al instante.</span></div>
             </div>
+            <p style={{ margin: "18px 0 0" }}><Link className="btn btn-pri" href="/guia" style={{ color: "#fff" }}><Icon n="auto_awesome" />Que la guía me recomiende</Link></p>
             <p className="facts-line" aria-label="La tienda en cifras">
               <span><b>{total}</b>{total === 1 ? "material" : "materiales"}</span>
               <span><b>{categories.length}</b>tipos de terapia</span>

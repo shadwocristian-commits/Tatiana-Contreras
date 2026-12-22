@@ -7,6 +7,8 @@ import { priceLabel } from "@/lib/pagos";
 import { acquireProduct } from "@/app/actions";
 import ProductCard from "@/components/ProductCard";
 import ReviewForm from "@/components/ReviewForm";
+import SaveButton from "@/components/SaveButton";
+import ShareButton from "@/components/ShareButton";
 import { Icon } from "@/components/Icons";
 import type { Product, Review } from "@/lib/types";
 
@@ -52,13 +54,41 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
   }
   const [{ data: rv }, { data: relData }] = await Promise.all([
     sb.from("reviews").select("*").eq("product_id", p.id).eq("status", "approved").order("created_at", { ascending: false }),
-    sb.from("products").select("*").eq("is_published", true).neq("id", p.id).order("created_at", { ascending: false }).limit(4),
+    sb.from("products").select("*").eq("is_published", true).neq("id", p.id).order("created_at", { ascending: false }).limit(40),
   ]);
   const reviews = (rv ?? []) as Review[];
   const dist = [5, 4, 3, 2, 1].map((n) => ({ n, c: reviews.filter((r) => r.rating === n).length }));
-  const related = (relData ?? []) as Product[];
+  const all = (relData ?? []) as Product[];
+  const score = (x: Product) => (p.category_id && x.category_id === p.category_id ? 2 : 0) + (x.area === p.area ? 1 : 0);
+  const related = [...all].sort((a, b) => score(b) - score(a)).slice(0, 4);
+  const sameTopic = related.some((x) => p.category_id && x.category_id === p.category_id);
   const imgs = (p.gallery?.length ? p.gallery : p.cover_url ? [p.cover_url] : []).filter(Boolean);
   const canBuy = !payments || p.is_free || p.price_cents === 0;
+
+  const cta = owned ? (
+    <a className="btn btn-pri" href={`/api/descargas/${p.id}`} style={{ color: "#fff" }}>Descargar material</a>
+  ) : p.status === "agotado" ? (
+    <div className="out-btn">No disponible por ahora, agotado</div>
+  ) : canBuy ? (
+    <form action={acquireProduct}>
+      <input type="hidden" name="id" value={p.id} />
+      <input type="hidden" name="slug" value={p.slug} />
+      <button className="btn btn-pri">Obtener gratis</button>
+    </form>
+  ) : (
+    <div className="msg">Los pagos se activarán pronto.</div>
+  );
+  const stickyCta = owned ? (
+    <a className="btn btn-pri" href={`/api/descargas/${p.id}`} style={{ color: "#fff" }}>Descargar</a>
+  ) : p.status === "agotado" ? (
+    <span className="out-btn">Agotado</span>
+  ) : canBuy ? (
+    <form action={acquireProduct}>
+      <input type="hidden" name="id" value={p.id} />
+      <input type="hidden" name="slug" value={p.slug} />
+      <button className="btn btn-pri">Obtener gratis</button>
+    </form>
+  ) : null;
 
   return (
     <div className="wrap">
@@ -75,19 +105,11 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
             {p.rating_count ? `${Number(p.rating_avg).toFixed(1)} · ${p.rating_count} reseñas` : "Aún sin reseñas"}
           </a>
           <div className="price">{priceLabel(p, payments)}</div>
-          {owned ? (
-            <a className="btn btn-pri" href={`/api/descargas/${p.id}`} style={{ color: "#fff" }}>Descargar material</a>
-          ) : p.status === "agotado" ? (
-            <div className="out-btn">No disponible por ahora · Agotado</div>
-          ) : canBuy ? (
-            <form action={acquireProduct}>
-              <input type="hidden" name="id" value={p.id} />
-              <input type="hidden" name="slug" value={p.slug} />
-              <button className="btn btn-pri">Obtener gratis</button>
-            </form>
-          ) : (
-            <div className="msg">Los pagos se activarán pronto.</div>
-          )}
+          <div className="cta-row">
+            {cta}
+            <SaveButton slug={p.slug} title={p.title} variant="full" />
+          </div>
+          <ShareButton title={p.title} />
           <p style={{ lineHeight: 1.7, whiteSpace: "pre-line", margin: 0 }}>{p.description}</p>
           <div className="facts">
             <div className="fact" style={{ background: "var(--sage-l)" }}><i aria-hidden><Icon n="picture_as_pdf" /></i><div><b>{p.format || "PDF"}</b><span>imprimible en A4</span></div></div>
@@ -133,9 +155,15 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
             : <ReviewForm productId={p.id} slug={p.slug} />}
         </div>
       </section>
+      {stickyCta && (
+        <div className="sticky-cta" role="region" aria-label="Acción rápida">
+          <div><b>{p.title}</b><span>{priceLabel(p, payments)}</span></div>
+          {stickyCta}
+        </div>
+      )}
       {related.length > 0 && (
         <section className="sec sec-rel">
-          <h2 className="big" style={{ fontSize: 40, marginBottom: 16 }}>Más materiales</h2>
+          <h2 className="big" style={{ fontSize: 40, marginBottom: 16 }}>{sameTopic ? "Del mismo tema" : "Más materiales"}</h2>
           <div className="grid3" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))" }}>
             {related.map((r) => <ProductCard key={r.id} p={r} payments={payments} />)}
           </div>

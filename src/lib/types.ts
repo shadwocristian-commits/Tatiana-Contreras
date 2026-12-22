@@ -26,6 +26,7 @@ export type Product = {
   audience?: Audience;
   section?: Section;
   shadow_area_id?: string | null;
+  category_id?: string | null;
 };
 
 export type Review = {

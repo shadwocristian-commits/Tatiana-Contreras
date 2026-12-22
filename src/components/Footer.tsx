@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <img className="ftr-logo" src="/images/logo-vincorai-completo.png" alt="Vincorai, Centro de Conexiones" width={170} height={115} />
+            <img className="ftr-logo" src="/images/logo-f-1x.png" srcSet="/images/logo-f-1x.png 1x, /images/logo-f-2x.png 2x, /images/logo-f-3x.png 3x" loading="lazy" decoding="async" alt="Vincorai, Centro de Conexiones" width={170} height={115} />
             <p style={{ margin: 0, maxWidth: 360 }}>Materiales digitales para terapia clínica y maestra sombra: fichas, tarjetas y guías listas para descargar e imprimir.</p>
           </div>
           <div>

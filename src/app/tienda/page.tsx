@@ -3,11 +3,12 @@ import { createClient, getAccountKind } from "@/lib/supabase/server";
 import { getCategorias, getPagosActivos } from "@/lib/publico";
 import ProductCard, { LockedCard } from "@/components/ProductCard";
 import type { Category, Product } from "@/lib/types";
+import { EDADES, sirveParaEdad } from "@/lib/edad";
 
 export const metadata = { title: "Tienda de materiales" };
 export const dynamic = "force-dynamic";
 
-type SP = { area?: string; cat?: string; q?: string; gratis?: string; seccion?: string };
+type SP = { area?: string; cat?: string; q?: string; gratis?: string; seccion?: string; edad?: string };
 
 export default async function Tienda({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
@@ -24,9 +25,10 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
   const q = (sp.q ?? "").trim().replace(/[%,()]/g, " ");
   if (q) query = query.or(`title.ilike.%${q}%,description.ilike.%${q}%`);
   const { data } = await query;
-  const products = (data ?? []) as Product[];
+  const edad = EDADES.includes(Number(sp.edad)) ? Number(sp.edad) : null;
+  const products = ((data ?? []) as Product[]).filter((x) => edad === null || sirveParaEdad(x.age_range, edad));
   const kind = await getAccountKind();
-  const filtering = !!(sp.q || sp.cat || sp.gratis || sp.seccion || sp.area);
+  const filtering = !!(sp.q || sp.cat || sp.gratis || sp.seccion || sp.area || edad);
   const { data: lockedN } = kind === "familia" || kind === "admin" || filtering ? { data: 0 } : await sb.rpc("locked_count");
   const locked = Math.min(Number(lockedN ?? 0), 3);
 
@@ -51,6 +53,10 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
           {categories.map((c) => (
             <Link key={c.slug} className={sp.cat === c.slug ? "on" : ""} href={href({ cat: sp.cat === c.slug ? undefined : c.slug })}>{c.name}</Link>
           ))}
+          <h3>Edad</h3>
+          <div className="age-chips">
+            {EDADES.map((n) => <Link key={n} className={edad === n ? "on" : ""} href={href({ edad: edad === n ? undefined : String(n) })}>{n} años</Link>)}
+          </div>
           <h3>Precio</h3>
           <Link className={sp.gratis === "1" ? "on" : ""} href={href({ gratis: sp.gratis === "1" ? undefined : "1" })}>Solo gratis</Link>
         </aside>
@@ -64,9 +70,14 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
             ))}
             <Link className={sp.gratis === "1" ? "on" : ""} href={href({ gratis: sp.gratis === "1" ? undefined : "1" })}>Solo gratis</Link>
           </nav>
+          <nav className="chips-m chips-age" aria-label="Filtrar por edad">
+            <span>Edad</span>
+            {EDADES.map((n) => <Link key={n} className={edad === n ? "on" : ""} href={href({ edad: edad === n ? undefined : String(n) })}>{n}</Link>)}
+          </nav>
           <div className="tool">
             <form action="/tienda" role="search" className="tool-s">
               {sp.seccion && <input type="hidden" name="seccion" value={sp.seccion} />}
+              {edad && <input type="hidden" name="edad" value={edad} />}
               <label htmlFor="q" style={{ position: "absolute", left: -9999 }}>Buscar</label>
               <div className="searchbar">
                 <input id="q" name="q" defaultValue={sp.q} placeholder="Buscar por tema o título" />

@@ -62,7 +62,7 @@ export default function GalleryEditor({ items, setItems, title }: { items: GItem
       <div className="ge-grid">
         {extras.map((it, k) => { const i = k + 1; return (
           <div key={it.id} className="ge-cell"><div className="ge-it">
-            <img src={it.preview} alt={`${title || "Material"} — imagen ${i + 1}`} loading="lazy" />
+            <img src={it.preview} alt={`${title || "Material"}, imagen ${i + 1}`} loading="lazy" />
             <button type="button" className="ge-x" aria-label="Quitar imagen" onClick={() => del(i)}><Icon n="close" /></button>
             <div className="ge-bar">
               <button type="button" aria-label="Mover a la izquierda" disabled={i === 1} onClick={() => move(i, -1)}><Icon n="chevron_left" /></button>
