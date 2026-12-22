@@ -555,3 +555,12 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
  .sec-h{flex-wrap:wrap}
  .tab2{width:100%}.tab2 button{flex:1;padding:0 10px}
 }
+/* Inicio: hero sin hueco */
+.hero-new{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.hero-new-t{font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hero-new-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
+.hn{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.hn img,.hn-ph{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--sage-l);display:grid;place-items:center;transition:transform .18s}
+.hn:hover img{transform:translateY(-3px)}
+.hn b{font-size:14px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:860px){.hero-new{display:none}}

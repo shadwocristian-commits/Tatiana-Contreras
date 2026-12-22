@@ -54,6 +54,19 @@ export default async function Home() {
               <span><Icon n="picture_as_pdf" />PDF para A4</span>
               <span><Icon n="redeem" />Gratis por ahora</span>
             </div>
+            {products.length > 0 && (
+              <div className="hero-new" aria-label="Materiales recientes">
+                <span className="hero-new-t">Recién agregados</span>
+                <div className="hero-new-r">
+                  {products.slice(0, 3).map((p) => (
+                    <Link key={p.slug} href={`/tienda/productos/${p.slug}`} className="hn">
+                      {p.cover_url ? <img src={p.cover_url} alt="" loading="lazy" decoding="async" /> : <span className="hn-ph"><Icon n="description" /></span>}
+                      <b>{p.title}</b>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           {user ? (
             <section className="access" aria-label="Tu cuenta">
