@@ -743,3 +743,7 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
 .tabs.glass button.on{background:var(--cacao);color:#fff}
 .auth>*{min-width:0}.ay{box-sizing:border-box;width:100%}
 .auth-f{flex-direction:column;align-items:stretch;gap:14px}.auth-f .ay{margin-top:0}
+
+.mega-promo{flex:0 1 300px;align-self:flex-start;justify-content:flex-start;background:var(--honey-l);border:1.5px solid var(--honey);gap:10px}
+.mega-promo-i{width:46px;height:46px;border-radius:50%;background:var(--honey);color:var(--cacao);display:grid;place-items:center}
+.mega-promo h3{margin:0}

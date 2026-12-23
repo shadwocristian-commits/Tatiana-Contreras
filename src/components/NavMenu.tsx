@@ -79,6 +79,7 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
             {terapias}
             {areas}
             <div className="mega-promo">
+              <span className="mega-promo-i" aria-hidden><Icon n="redeem" /></span>
               <h3 style={{ fontSize: 22 }}>Materiales gratis</h3>
               <span style={{ fontSize: 14 }}>Descarga y prueba los materiales sin costo.</span>
               <Link className="btn btn-pri" href="/tienda?gratis=1" onClick={close} style={{ alignSelf: "flex-start", color: "#fff" }}>Ver gratis</Link>
