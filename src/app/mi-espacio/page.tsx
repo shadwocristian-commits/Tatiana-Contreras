@@ -1,0 +1,23 @@
+import { redirect } from "next/navigation";
+import { createClient, getUser } from "@/lib/supabase/server";
+import MiEspacio, { type Hijo } from "@/components/MiEspacio";
+import { Icon } from "@/components/Icons";
+
+export const metadata = { title: "Mi espacio" };
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const user = await getUser();
+  if (!user) redirect("/ingresar?next=/mi-espacio");
+  const sb = await createClient();
+  const { data } = await sb.rpc("mi_espacio");
+  const hijos = (Array.isArray(data) ? data : []) as Hijo[];
+  if (!hijos.length)
+    return (
+      <div className="wrap" style={{ padding: "40px 28px 64px", maxWidth: 560 }}>
+        <h1 style={{ fontSize: 36, marginBottom: 10 }}>Mi espacio</h1>
+        <div className="msg" role="status"><Icon n="info" />Tu espacio aún no está activado. Pide a tu psicóloga que lo active con el correo de esta cuenta.</div>
+      </div>
+    );
+  return <MiEspacio hijos={hijos} uid={user.id} />;
+}

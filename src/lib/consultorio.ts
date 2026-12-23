@@ -9,9 +9,18 @@ export type Paciente = {
   id: string; created_at: string; psicologa_id: string; nombre: string; edad: number | null; apoderado: string | null;
   telefono: string | null; familia_id: string | null; paquete_total: number | null; politica_aceptada: boolean;
   estado: "activo" | "pausa" | "alta"; cierre_mensaje: string | null; cerrado_at: string | null;
+  portal_activo: boolean; portal_consent_at: string | null; email_familia: string | null; cierre_enviado_at: string | null;
 };
+export type Tarea = { id: string; paciente_id: string; product_id: string | null; titulo: string; indicaciones: string | null; vence: string | null; respuesta: string | null; animo: string | null; comentario: string | null; respondida_at: string | null; revisada: boolean; created_at: string };
+export type Pago = { id: string; paciente_id: string; concepto: string; monto: number; vence: string; estado: "pendiente" | "comprobante" | "pagado"; comprobante_path: string | null; comprobante_at: string | null; pagado_at: string | null };
+export type Obs = { id: string; valor: string; created_at: string };
+export const RESP_LABEL: Record<string, string> = { hecho: "Hecho", a_medias: "A medias", no_pudimos: "No pudimos" };
+export const ANIMO_LABEL: Record<string, string> = { bien: "😊 Bien", regular: "😐 Regular", dificil: "😟 Difícil" };
+export const OBS_LABEL: Record<string, string> = { mucho: "avances notables", poco: "algunos avances", aun: "todavía no ven cambios" };
+export const soles = (n: number) => `S/ ${Number(n).toFixed(2).replace(/\.00$/, "")}`;
+export function diasHasta(f: string) { return Math.round((Date.parse(f + "T00:00:00Z") - Date.parse(hoyLima() + "T00:00:00Z")) / 864e5); }
 export type SesionPac = { id: string; nombre: string; telefono: string | null; apoderado: string | null };
-export type Sesion = { id: string; paciente_id: string; psicologa_id: string; inicio: string; fin: string; sala: string; estado: string; paciente: SesionPac | null };
+export type Sesion = { oculta?: string; cambio_pedido?: boolean; cambio_motivo?: string | null; id: string; paciente_id: string; psicologa_id: string; inicio: string; fin: string; sala: string; estado: string; paciente: SesionPac | null };
 export type Meta = { id: string; paciente_id: string; texto: string; nivel: number; created_at: string };
 export type Nota = { id: string; paciente_id: string; sesion_id: string | null; meta_id: string | null; privada: string; resumen_familia: string | null; publicada: boolean; created_at: string };
 export type Espera = { id: string; nombre: string; edad: number | null; preferencia: string | null; telefono: string | null };

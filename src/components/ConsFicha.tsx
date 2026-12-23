@@ -4,12 +4,16 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Icon } from "./Icons";
 import { Paquete } from "./ConsPacientes";
-import { ESTADO_LABEL, NIVELES, fechaCorta, lima, type Meta, type Nota, type Paciente, type Sesion } from "@/lib/consultorio";
+import ConsTareas from "./ConsTareas";
+import ConsPagos from "./ConsPagos";
+import ConsFamilia from "./ConsFamilia";
+import { enviarCierre } from "@/app/admin/consultorio/actions";
+import { ESTADO_LABEL, NIVELES, fechaCorta, lima, type Meta, type Nota, type Obs, type Pago, type Paciente, type Sesion, type Tarea } from "@/lib/consultorio";
 
-type Tab = "resumen" | "notas" | "metas" | "proceso";
-const TABS: [Tab, string, string][] = [["resumen", "Resumen", "person"], ["notas", "Notas", "edit_note"], ["metas", "Metas", "flag"], ["proceso", "Proceso", "task_alt"]];
+type Tab = "resumen" | "notas" | "metas" | "tareas" | "pagos" | "familia" | "proceso";
+const TABS: [Tab, string, string][] = [["resumen", "Resumen", "person"], ["notas", "Notas", "edit_note"], ["metas", "Metas", "flag"], ["tareas", "Tareas", "checklist"], ["pagos", "Pagos", "payments"], ["familia", "Familia", "family_restroom"], ["proceso", "Proceso", "task_alt"]];
 
-export default function ConsFicha({ p, sesiones, notas, metas, tab: t0, sesionId }: { p: Paciente; sesiones: Sesion[]; notas: Nota[]; metas: Meta[]; tab: Tab; sesionId: string }) {
+export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, obs, productos, tab: t0, sesionId }: { p: Paciente; sesiones: Sesion[]; notas: Nota[]; metas: Meta[]; tareas: Tarea[]; pagos: Pago[]; obs: Obs[]; productos: { id: string; title: string }[]; tab: Tab; sesionId: string }) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>(t0);
   const [msg, setMsg] = useState(""); const [ok, setOk] = useState(""); const [busy, setBusy] = useState(false);
@@ -37,7 +41,6 @@ export default function ConsFicha({ p, sesiones, notas, metas, tab: t0, sesionId
       </div>
       <nav className="cn-tabs cn-ft" aria-label="Ficha">
         {TABS.map(([k, l, i]) => <button key={k} type="button" className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); setOk(""); }}><Icon n={i} size={20} />{l}</button>)}
-        <span className="cn-soon"><Icon n="lock_clock" size={18} />Tareas y Pagos: pronto</span>
       </nav>
 
       {tab === "resumen" && (
@@ -90,6 +93,10 @@ export default function ConsFicha({ p, sesiones, notas, metas, tab: t0, sesionId
           {aviso}
         </div>
       )}
+
+      {tab === "tareas" && <ConsTareas p={p} tareas={tareas} productos={productos} />}
+      {tab === "pagos" && <ConsPagos p={p} pagos={pagos} />}
+      {tab === "familia" && <ConsFamilia p={p} obs={obs} />}
 
       {tab === "proceso" && <Proceso p={p} busy={busy} aviso={aviso} run={run} sb={sb} />}
     </>
@@ -148,11 +155,14 @@ function Proceso({ p, busy, aviso, run, sb }: { p: Paciente; busy: boolean; avis
       <h2>Proceso</h2>
       <div className="cn-steps" aria-hidden>{["Evaluación", "Intervención", "Seguimiento", "Alta"].map((x, i) => <span key={x} className={(alta ? 3 : p.estado === "pausa" ? 1 : 1) >= i ? "on" : ""}>{x}</span>)}</div>
       {!alta && <div className="cn-opts">{(["activo", "pausa"] as const).map((k) => <button key={k} type="button" disabled={busy} className={p.estado === k ? "on" : ""} onClick={() => run(() => sb().from("cons_pacientes").update({ estado: k }).eq("id", p.id), "Estado actualizado.")}>{k === "activo" ? "Activo" : "En pausa"}</button>)}</div>}
-      {alta ? <div className="cn-note"><Icon n="task_alt" size={18} /><span>Proceso cerrado el {p.cerrado_at ? fechaCorta(lima(p.cerrado_at).f) : ""}. El mensaje queda guardado y se enviará a la familia cuando se active Mi espacio.</span></div> : <p className="cn-m">Al cerrar, el paciente pasa a “Alta” y se guarda el mensaje de despedida para la familia.</p>}
+      {alta ? <div className="cn-note"><Icon n="task_alt" size={18} /><span>Proceso cerrado el {p.cerrado_at ? fechaCorta(lima(p.cerrado_at).f) : ""}. La familia lo ve en Mi espacio si lo tiene activo, y puedes enviarlo por correo.</span></div> : <p className="cn-m">Al cerrar, el paciente pasa a “Alta” y se guarda el mensaje de despedida para la familia.</p>}
       <label>Mensaje de cierre<textarea className="adm-in" rows={8} value={m} onChange={(e) => setM(e.target.value)} maxLength={2000} disabled={alta} /></label>
       {aviso}
       {alta
-        ? <button className="btn" disabled={busy} onClick={() => run(() => sb().from("cons_pacientes").update({ estado: "activo", cerrado_at: null }).eq("id", p.id), "Proceso reabierto.")}>Reabrir proceso</button>
+        ? <div className="cn-row">
+            <button className="btn" disabled={busy} onClick={() => run(() => sb().from("cons_pacientes").update({ estado: "activo", cerrado_at: null }).eq("id", p.id), "Proceso reabierto.")}>Reabrir proceso</button>
+            <button className="btn btn-ok" disabled={busy} onClick={async () => { const r = await enviarCierre(p.id); await run(async () => ({ error: r.ok ? null : true }), r.msg, r.msg); }}>{p.cierre_enviado_at ? "Enviar de nuevo por correo" : "Enviar por correo"}</button>
+          </div>
         : !conf ? <button className="btn btn-ok" type="button" onClick={() => setConf(true)}>Cerrar proceso</button>
         : <div className="cn-row"><span className="cn-m">¿Confirmas el alta de {p.nombre}?</span><button className="btn btn-ok" disabled={busy} onClick={() => run(() => sb().from("cons_pacientes").update({ estado: "alta", cierre_mensaje: m.trim(), cerrado_at: new Date().toISOString() }).eq("id", p.id), "Proceso cerrado.")}>Sí, cerrar</button><button className="btn" type="button" onClick={() => setConf(false)}>Cancelar</button></div>}
     </div>

@@ -7,7 +7,7 @@ import { signOut } from "@/app/actions";
 import { Icon } from "./Icons";
 import type { Category } from "@/lib/types";
 
-export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Category[]; loggedIn: boolean; admin: boolean; name: string }) {
+export default function NavMenu({ cats, loggedIn, admin, name, espacio = false }: { cats: Category[]; loggedIn: boolean; admin: boolean; name: string; espacio?: boolean }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const path = usePathname();
@@ -61,6 +61,7 @@ export default function NavMenu({ cats, loggedIn, admin, name }: { cats: Categor
             <summary aria-label="Menú de mi cuenta"><i>{name.charAt(0).toUpperCase()}</i><span className="acct-n">{name.split(" ")[0]}</span><Icon n="expand_more" /></summary>
             <div className="acct-pop">
               {admin && <Link href="/admin"><Icon n="admin_panel_settings" />Panel de administración</Link>}
+              {espacio && <Link href="/mi-espacio"><Icon n="favorite" />Mi espacio</Link>}
               <Link href="/cuenta/mis-compras"><Icon n="inventory_2" />Mis materiales</Link>
               <Link href="/cuenta/perfil"><Icon n="account_circle" />Mi perfil</Link>
               <form action={signOut}><button className="out"><Icon n="logout" />Salir</button></form>

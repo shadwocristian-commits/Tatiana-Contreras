@@ -50,7 +50,7 @@ export default function ConsAgenda({ lunes, hoy, sesiones, bloqueos, pacientes, 
 
   async function estado(s: Sesion, est: string) {
     setBusy(true); setMsg("");
-    const { error } = await createClient().from("cons_sesiones").update({ estado: est }).eq("id", s.id);
+    const { error } = await createClient().from("cons_sesiones").update({ estado: est, ...(est === "cancelada" ? {} : {}) }).eq("id", s.id);
     setBusy(false);
     if (error) return setMsg(errorAgenda(error));
     router.refresh();
@@ -59,7 +59,7 @@ export default function ConsAgenda({ lunes, hoy, sesiones, bloqueos, pacientes, 
   async function mover(s: Sesion, f: string, t: string, sala: string) {
     setBusy(true); setMsg("");
     const ini = new Date(isoLima(f, t)).toISOString();
-    const { error } = await createClient().from("cons_sesiones").update({ inicio: ini, fin: finISO(ini, durMin(s)), sala, estado: "programada" }).eq("id", s.id);
+    const { error } = await createClient().from("cons_sesiones").update({ inicio: ini, fin: finISO(ini, durMin(s)), sala, estado: "programada", cambio_pedido: false, cambio_motivo: null }).eq("id", s.id);
     setBusy(false);
     if (error) return setMsg(errorAgenda(error));
     cerrar(); router.refresh();
@@ -91,9 +91,11 @@ export default function ConsAgenda({ lunes, hoy, sesiones, bloqueos, pacientes, 
   async function quitarBloqueo(id: string) { await createClient().from("cons_bloqueos").delete().eq("id", id); router.refresh(); }
 
   const bloqueosDe = (f: string) => bloqueos.filter((b) => b.fecha === f);
-  const card = (s: Sesion) => (
+  const card = (s: Sesion) => s.oculta ? (
+    <div key={s.id} className="cn-ses cn-oc"><b>{lima(s.inicio).t}</b> Ocupada<small>{s.sala} · {s.oculta}</small></div>
+  ) : (
     <button key={s.id} type="button" className={`cn-ses cn-e-${s.estado}`} onClick={() => { setMsg(""); setSel(s); }}>
-      <b>{lima(s.inicio).t}</b> {s.paciente?.nombre}<small>{s.sala} · {ESTADO_LABEL[s.estado]}</small>
+      <b>{lima(s.inicio).t}</b> {s.paciente?.nombre}<small>{s.sala} · {ESTADO_LABEL[s.estado]}{s.cambio_pedido ? " · pide cambio" : ""}</small>
     </button>
   );
   return (
@@ -127,11 +129,13 @@ export default function ConsAgenda({ lunes, hoy, sesiones, bloqueos, pacientes, 
                 })}
                 {porDia[di].map((s) => {
                   const l = lima(s.inicio), p = pos.get(s.id) ?? { col: 0, cols: 1 }, w = 100 / p.cols;
+                  const pos2 = { top: (l.h + l.m / 60 - HORA_INI) * HH + 1, height: Math.max(26, (durMin(s) / 60) * HH - 3), left: `calc(${p.col * w}% + 3px)`, width: `calc(${w}% - 6px)` };
+                  if (s.oculta) return <div key={s.id} className="cn-blk cn-oc" style={pos2}><b>{l.t}</b> Ocupada<small>{s.sala} · {s.oculta}</small></div>;
                   return (
                     <button key={s.id} type="button" onClick={() => { setMsg(""); setSel(s); }}
                       className={`cn-blk cn-p${psIdx(s.psicologa_id)} cn-e-${s.estado}`}
                       style={{ top: (l.h + l.m / 60 - HORA_INI) * HH + 1, height: Math.max(26, (durMin(s) / 60) * HH - 3), left: `calc(${p.col * w}% + 3px)`, width: `calc(${w}% - 6px)` }}>
-                      <b>{l.t}</b> {s.paciente?.nombre}<small>{s.sala} · {ESTADO_LABEL[s.estado]}</small>
+                      <b>{l.t}</b> {s.paciente?.nombre}<small>{s.sala} · {ESTADO_LABEL[s.estado]}{s.cambio_pedido ? " · pide cambio" : ""}</small>
                     </button>
                   );
                 })}
@@ -222,6 +226,7 @@ function Detalle({ s, busy, msg, onEstado, onMover }: { s: Sesion; busy: boolean
       <h3>{s.paciente?.nombre}</h3>
       <p className="cn-m" style={{ margin: "0 0 10px" }}>{fechaLarga(l.f)} · {l.t} · {durMin(s)} min · {s.sala}</p>
       <span className={`adm-st cn-e-${s.estado}`}>{ESTADO_LABEL[s.estado]}</span>
+      {s.cambio_pedido && <div className="cn-note" style={{ marginTop: 10 }}><Icon n="notifications_active" size={18} /><span>La familia pidió cambiar esta sesión{s.cambio_motivo ? `: ${s.cambio_motivo}` : ""}. Elige abajo un nuevo horario y avísales.</span></div>}
       <p className="cn-l">Cambiar estado</p>
       <div className="cn-opts">
         {(["confirmada", "realizada", "falto", "cancelada"] as const).map((k) => <button key={k} type="button" disabled={busy} className={s.estado === k ? "on" : ""} onClick={() => onEstado(s, k)}>{ESTADO_LABEL[k]}</button>)}
