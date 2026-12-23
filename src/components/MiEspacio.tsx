@@ -4,6 +4,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Icon } from "./Icons";
+import Tour, { type Paso } from "./Tour";
+
+const PASOS: Paso[] = [
+  { t: "sesion", titulo: "Tu próxima sesión", texto: "Confirma con Asistiremos o pide un cambio avisando con 24 horas." },
+  { t: "tareas", titulo: "Tareas y pagos", texto: "Responde la tarea de tu psicóloga y sube aquí la captura de tu pago." },
+  { t: "pestanas", titulo: "Todo en 4 pestañas", texto: "Inicio, Avance, Tareas y Pagos. Ahí ves el progreso de tu hijo o hija." },
+];
 import { ANIMO_LABEL, NIVELES, OBS_LABEL, RESP_LABEL, diasHasta, fechaCorta, fechaLarga, lima, soles } from "@/lib/consultorio";
 
 type Ses = { id: string; inicio: string; fin: string; sala: string; estado: string; cambio: boolean };
@@ -59,16 +66,16 @@ export default function MiEspacio({ hijos, uid }: { hijos: Hijo[]; uid: string }
 
   return (
     <div className="wrap me" style={{ padding: "24px 20px 72px" }}>
-      <h1 style={{ fontSize: 36, margin: "0 0 4px" }}>Mi espacio</h1>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}><h1 style={{ fontSize: 36, margin: "0 0 4px" }}>Mi espacio</h1><Tour pasos={PASOS} clave="vincorai-guia-mi-espacio" /></div>
       {hijos.length > 1 ? (
         <div className="me-kids" role="tablist" aria-label="Hijos">
           {hijos.map((x, k) => <button key={x.id} role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => { setI(k); setMsg(null); }}>{x.nombre.split(" ")[0]}</button>)}
         </div>
       ) : <p className="me-m" style={{ margin: "0 0 12px" }}>{h.nombre}{h.edad ? ` · ${h.edad} años` : ""}</p>}
 
-      <div className="me-tabs" role="tablist">
+      <div className="me-tabs" role="tablist" data-tour="pestanas">
         {tabs.map(([k, t, ic, n]) => (
-          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(null); }}>
+          <button key={k} data-tour={k === "tareas" ? "tareas" : undefined} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(null); }}>
             <Icon n={ic} size={20} />{t}{n > 0 && <b className="me-n">{n}</b>}
           </button>
         ))}
@@ -80,7 +87,7 @@ export default function MiEspacio({ hijos, uid }: { hijos: Hijo[]; uid: string }
         <div className="me-g">
           {alta && h.cierre && <section className="me-c"><h2>Mensaje de cierre</h2><p className="me-p">{h.cierre}</p></section>}
           {!alta && (
-            <section className="me-c">
+            <section className="me-c" data-tour="sesion">
               <h2>Próxima sesión</h2>
               {prox && l ? (
                 <>

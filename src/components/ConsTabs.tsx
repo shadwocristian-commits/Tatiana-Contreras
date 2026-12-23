@@ -15,7 +15,7 @@ export default function ConsTabs() {
   const on = (h: string) => (h === "/admin/consultorio" ? path === h : path.startsWith(h));
   return (
     <nav className="cn-tabs" aria-label="Consultorio">
-      {tabs.map((t) => <Link key={t.href} href={t.href} className={on(t.href) ? "on" : ""}><Icon n={t.ico} size={20} />{t.label}</Link>)}
+      {tabs.map((t) => <Link key={t.href} href={t.href} data-tour={t.label === "Pacientes" ? "pacientes" : undefined} className={on(t.href) ? "on" : ""}><Icon n={t.ico} size={20} />{t.label}</Link>)}
     </nav>
   );
 }

@@ -40,14 +40,14 @@ export default async function Hoy() {
   const pend = sinNota.length + sinConfirmar.length + porConfirmar.length + porVencer.length + tareas.length + cambios.length;
   return (
     <>
-      <div className="adm-k">
+      <div className="adm-k" data-tour="kpis">
         <div className="adm-c"><small>Sesiones hoy</small><span className="v">{deHoy.length}</span></div>
         <div className="adm-c"><small>Pendientes</small><span className="v">{pend}</span></div>
         <div className="adm-c"><small>Pacientes activos</small><span className="v">{act.count ?? 0}</span></div>
         <div className="adm-c"><small>Por cobrar</small><span className="v">{soles(porCobrar)}</span></div>
       </div>
       <div className="cn-2">
-        <div className="adm-c cn-card">
+        <div className="adm-c cn-card" data-tour="agenda">
           <h2>Tu día · {fechaLarga(hoy)}</h2>
           <div className="cn-pl">
             {deHoy.map((s) => (
@@ -60,7 +60,7 @@ export default async function Hoy() {
           </div>
           <Link className="btn" href="/admin/consultorio/agenda" style={{ justifySelf: "start" }}><Icon n="calendar_month" size={20} />Abrir la agenda</Link>
         </div>
-        <div className="adm-c cn-card">
+        <div className="adm-c cn-card" data-tour="pendientes">
           <h2>Pendientes</h2>
           <div className="cn-pl">
             {sinNota.map((s) => (
@@ -103,7 +103,7 @@ export default async function Hoy() {
           </div>
         </div>
       </div>
-      <ConsAvisos listo={correoListo()} />
+      <div data-tour="avisos"><ConsAvisos listo={correoListo()} /></div>
       <ConsEspera rows={(espera.data ?? []) as Espera[]} />
     </>
   );
