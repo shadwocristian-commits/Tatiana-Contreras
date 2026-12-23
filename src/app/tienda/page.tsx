@@ -4,6 +4,8 @@ import { getCategorias, getPagosActivos } from "@/lib/publico";
 import ProductCard, { LockedCard } from "@/components/ProductCard";
 import type { Category, Product } from "@/lib/types";
 import { EDADES, sirveParaEdad } from "@/lib/edad";
+import FiltrosPanel, { type Group } from "@/components/FiltrosPanel";
+import { Icon, therapyIconName } from "@/components/Icons";
 
 export const metadata = { title: "Tienda de materiales" };
 export const dynamic = "force-dynamic";
@@ -39,41 +41,54 @@ export default async function Tienda({ searchParams }: { searchParams: Promise<S
     return `/tienda${p.toString() ? `?${p}` : ""}`;
   };
 
+  const { data: baseData } = await sb.from("products").select("category_id,section,area,age_range,is_free,price_cents").eq("is_published", true);
+  const base = (baseData ?? []) as { category_id: string | null; section: string | null; area: string | null; age_range: string | null; is_free: boolean | null; price_cents: number | null }[];
+  const okSec = (b: (typeof base)[number], sec: string | undefined) => !sec || b.section === sec;
+  const okCat = (b: (typeof base)[number], id: string | undefined) => !id || b.category_id === id;
+  const okEdad = (b: (typeof base)[number], e: number | null) => e === null || sirveParaEdad(b.age_range, e);
+  const okGratis = (b: (typeof base)[number]) => sp.gratis !== "1" || b.is_free === true || b.price_cents === 0;
+  const okArea = (b: (typeof base)[number]) => sp.area !== "clinica" || b.area === "clinica";
+  const secSel = sp.seccion === "terapia" || sp.seccion === "sombra" ? sp.seccion : undefined;
+  const nCat = (id: string) => base.filter((b) => okSec(b, secSel) && okEdad(b, edad) && okGratis(b) && okArea(b) && b.category_id === id).length;
+  const nEdad = (n: number) => base.filter((b) => okSec(b, secSel) && okCat(b, cat?.id) && okGratis(b) && okArea(b) && sirveParaEdad(b.age_range, n)).length;
+  const nSec = (k?: string) => base.filter((b) => okSec(b, k) && okCat(b, cat?.id) && okEdad(b, edad) && okGratis(b) && okArea(b)).length;
+  const totalCat = (id: string) => base.filter((b) => b.category_id === id).length;
+  const groups: Group[] = [
+    { id: "sec", title: "Sección", kind: "list", open: !!secSel, opts: [
+      { label: "Todas", icon: "apps", on: !secSel, href: href({ seccion: undefined, area: undefined }), count: nSec() },
+      { label: "Terapia", icon: "psychology", on: secSel === "terapia", href: href({ seccion: "terapia", area: undefined }), count: nSec("terapia") },
+      { label: "Maestra sombra", icon: "diversity_1", on: secSel === "sombra", href: href({ seccion: "sombra", area: undefined }), count: nSec("sombra") },
+    ] },
+    { id: "cat", title: "Tipo de terapia", kind: "list", open: true, opts: categories.map((c) => ({
+      label: c.name, icon: therapyIconName(c.slug), on: sp.cat === c.slug, soon: totalCat(c.id) === 0, count: nCat(c.id),
+      href: href({ cat: sp.cat === c.slug ? undefined : c.slug }),
+    })) },
+    { id: "edad", title: "Edad", kind: "chips", open: true, opts: EDADES.map((n) => ({ label: `${n} años`, on: edad === n, count: nEdad(n), href: href({ edad: edad === n ? undefined : String(n) }) })) },
+    { id: "precio", title: "Precio", kind: "switch", open: !!sp.gratis, opts: [{ label: "Solo gratis", on: sp.gratis === "1", href: href({ gratis: sp.gratis === "1" ? undefined : "1" }) }] },
+  ];
+  const chips: { label: string; href: string }[] = [];
+  if (cat) chips.push({ label: cat.name, href: href({ cat: undefined }) });
+  if (edad) chips.push({ label: `${edad} años`, href: href({ edad: undefined }) });
+  if (secSel) chips.push({ label: secSel === "sombra" ? "Maestra sombra" : "Terapia", href: href({ seccion: undefined }) });
+  if (sp.area === "clinica") chips.push({ label: "Clínica", href: href({ area: undefined }) });
+  if (sp.gratis === "1") chips.push({ label: "Solo gratis", href: href({ gratis: undefined }) });
+  if (sp.q) chips.push({ label: `“${sp.q}”`, href: href({ q: undefined }) });
+  const clearHref = sp.q ? `/tienda?q=${encodeURIComponent(sp.q)}` : "/tienda";
+
   return (
     <div className="wrap">
       <div className="crumb"><Link href="/">Inicio</Link> / <b>Tienda</b></div>
       <h1 style={{ fontSize: 56, marginTop: 8 }}>Materiales</h1>
       <div className="shop">
-        <aside className="filters" aria-label="Filtros">
-          <h3>Sección</h3>
-          <Link className={!sp.seccion ? "on" : ""} href={href({ seccion: undefined, area: undefined })}>Todas</Link>
-          <Link className={sp.seccion === "terapia" ? "on" : ""} href={href({ seccion: "terapia", area: undefined })}>Terapia</Link>
-          <Link className={sp.seccion === "sombra" ? "on" : ""} href={href({ seccion: "sombra", area: undefined })}>Maestra sombra</Link>
-          <h3>Tipo de terapia</h3>
-          {categories.map((c) => (
-            <Link key={c.slug} className={sp.cat === c.slug ? "on" : ""} href={href({ cat: sp.cat === c.slug ? undefined : c.slug })}>{c.name}</Link>
-          ))}
-          <h3>Edad</h3>
-          <div className="age-chips">
-            {EDADES.map((n) => <Link key={n} className={edad === n ? "on" : ""} href={href({ edad: edad === n ? undefined : String(n) })}>{n} años</Link>)}
-          </div>
-          <h3>Precio</h3>
-          <Link className={sp.gratis === "1" ? "on" : ""} href={href({ gratis: sp.gratis === "1" ? undefined : "1" })}>Solo gratis</Link>
-        </aside>
+        <div className="fpw"><FiltrosPanel groups={groups} active={chips.filter((c) => !c.label.startsWith("“")).length} total={products.length} clearHref={clearHref} /></div>
         <section className="catalog">
-          <nav className="chips-m" aria-label="Filtros rápidos">
-            <Link className={!sp.seccion && !sp.cat && !sp.gratis ? "on" : ""} href="/tienda">Todas</Link>
-            <Link className={sp.seccion === "terapia" ? "on" : ""} href={href({ seccion: "terapia", area: undefined })}>Terapia</Link>
-            <Link className={sp.seccion === "sombra" ? "on" : ""} href={href({ seccion: "sombra", area: undefined })}>Maestra sombra</Link>
-            {categories.map((c) => (
-              <Link key={c.slug} className={sp.cat === c.slug ? "on" : ""} href={href({ cat: sp.cat === c.slug ? undefined : c.slug })}>{c.name}</Link>
-            ))}
-            <Link className={sp.gratis === "1" ? "on" : ""} href={href({ gratis: sp.gratis === "1" ? undefined : "1" })}>Solo gratis</Link>
-          </nav>
-          <nav className="chips-m chips-age" aria-label="Filtrar por edad">
-            <span>Edad</span>
-            {EDADES.map((n) => <Link key={n} className={edad === n ? "on" : ""} href={href({ edad: edad === n ? undefined : String(n) })}>{n}</Link>)}
-          </nav>
+          {chips.length > 0 && (
+            <div className="fp-act" aria-label="Filtros activos">
+              <small>Filtros activos:</small>
+              {chips.map((c) => <Link key={c.label} className="fp-ac" href={c.href} scroll={false} aria-label={`Quitar filtro ${c.label}`}>{c.label}<Icon n="close" /></Link>)}
+              <Link className="fp-clr" href="/tienda" scroll={false}>Limpiar todo</Link>
+            </div>
+          )}
           <div className="tool">
             <form action="/tienda" role="search" className="tool-s">
               {sp.seccion && <input type="hidden" name="seccion" value={sp.seccion} />}

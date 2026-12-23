@@ -747,3 +747,43 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
 .mega-promo{flex:0 1 300px;align-self:flex-start;justify-content:flex-start;background:var(--honey-l);border:1.5px solid var(--honey);gap:10px}
 .mega-promo-i{width:46px;height:46px;border-radius:50%;background:var(--honey);color:var(--cacao);display:grid;place-items:center}
 .mega-promo h3{margin:0}
+
+/* Filtros de la tienda (modelo G) */
+.fpw{flex:0 0 270px;min-width:0}
+.fp{position:sticky;top:96px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:4px 16px 12px}
+.fp-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 0 4px}
+.fp-hd b{font:400 24px 'DM Serif Display',Georgia,serif;color:var(--cacao)}
+.fp-hd a,.fp-clr{font-weight:800;font-size:14px;color:var(--cta);text-decoration:underline}
+.fp-g{border-top:1px solid var(--line);padding:4px 0}.fp-g:first-of-type{border-top:0}
+.fp-gt{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;background:none;border:0;font:800 16px 'Nunito',sans-serif;color:var(--cacao);cursor:pointer;padding:0}
+.fp-gt .ms{color:var(--muted)}
+.fp-list{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.fp-o{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:14px;min-height:44px;font-weight:700;font-size:15px;color:var(--ink)}
+.fp-o .ms{color:var(--cacao);font-size:22px}.fp-t{flex:1;min-width:0;line-height:1.2}
+.fp-o em{font-style:normal;font-size:13px;font-weight:800;background:var(--sage-l);color:var(--cacao);border-radius:99px;padding:2px 9px}
+.fp-o:hover{background:var(--sage-l)}
+.fp-o.on{background:var(--cacao);color:#fff}.fp-o.on .ms{color:#fff}.fp-o.on em{background:rgba(255,255,255,.25);color:#fff}
+.fp-o.off{opacity:.55;cursor:default}.fp-o.off:hover{background:none}.fp-o em.fp-soon{background:transparent;font-style:italic;font-weight:700;color:var(--muted)}
+.fp-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}
+.fp-chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--sage);background:#fff;color:var(--cacao);font-weight:800;font-size:14px}
+.fp-chip.on{background:var(--cacao);border-color:var(--cacao);color:#fff}.fp-chip.off{opacity:.4}
+.fp-sw{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 10px;font-weight:700;font-size:15px;color:var(--ink)}
+.fp-sw i{width:46px;height:26px;border-radius:99px;background:#d9ddc8;position:relative;flex:none;transition:.2s}
+.fp-sw i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+.fp-sw.on i{background:var(--cacao)}.fp-sw.on i:after{left:23px}
+.fp-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.fp-act small{font-weight:800;color:var(--muted)}
+.fp-ac{display:inline-flex;align-items:center;gap:4px;min-height:40px;background:var(--honey-l);border:1.5px solid var(--honey);border-radius:99px;padding:4px 8px 4px 14px;font-weight:800;font-size:14px;color:var(--ink)}
+.fp-ac .ms{font-size:18px;color:var(--cacao)}
+.fp-btn{display:none}
+.fp-veil{position:fixed;inset:0;z-index:90;background:rgba(47,58,32,.5);display:flex;align-items:flex-end}
+.fp-sheet{background:#fff;width:100%;max-height:88vh;display:flex;flex-direction:column;border-radius:26px 26px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+.fp-sheet:before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 4px}
+.fp-scroll{overflow:auto;flex:1;min-height:0}
+.fp-ok{margin-top:10px;min-height:50px;border-radius:99px;border:0;background:var(--cacao);color:#fff;font:800 16px 'Nunito',sans-serif;cursor:pointer}
+@media (max-width:860px){
+  .fpw{flex:1 1 100%}
+  .fp-d{display:none}
+  .fp-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:99px;border:0;background:var(--cacao);color:#fff;font:800 15px 'Nunito',sans-serif;cursor:pointer}
+  .fp-btn b{background:var(--honey);color:var(--ink);border-radius:99px;font-size:13px;padding:1px 8px}
+}

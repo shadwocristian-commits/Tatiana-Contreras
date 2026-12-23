@@ -12,6 +12,8 @@ const names: Record<string, string> = {
   "terapia-emocional": "favorite",
 };
 
+export const therapyIconName = (slug: string) => names[slug] ?? "favorite";
+
 export function TherapyIcon({ slug }: { slug: string }) {
   return <Icon n={names[slug] ?? "favorite"} size={34} />;
 }
