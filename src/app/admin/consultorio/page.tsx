@@ -4,8 +4,7 @@ import { Icon } from "@/components/Icons";
 import ConsSinTablas from "@/components/ConsSinTablas";
 import ConsEspera from "@/components/ConsEspera";
 import ConsAvisos from "@/components/ConsAvisos";
-import { chipPago } from "@/components/ConsPagos";
-import { addDias, ESTADO_LABEL, fechaLarga, hoyLima, isoLima, lima, recordatorio, soles, waLink, type Espera, type Pago, type Sesion } from "@/lib/consultorio";
+import { addDias, chipPago, ESTADO_LABEL, fechaLarga, hoyLima, isoLima, lima, recordatorio, soles, waLink, type Espera, type Pago, type Sesion } from "@/lib/consultorio";
 import { correoListo } from "@/lib/correo";
 
 export const dynamic = "force-dynamic";

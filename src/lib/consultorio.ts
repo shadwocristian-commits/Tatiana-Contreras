@@ -57,3 +57,10 @@ export function errorAgenda(e: { code?: string; message?: string } | null) {
   if (e.code === "23P01") return "Ese horario ya está ocupado: la sala o la psicóloga tienen otra sesión a esa hora.";
   return "No se pudo guardar. Revisa los datos e inténtalo de nuevo.";
 }
+
+export function chipPago(g: Pago) {
+  if (g.estado === "pagado") return { t: "Pagado", c: "ok" };
+  if (g.estado === "comprobante") return { t: "Comprobante por confirmar", c: "warn" };
+  const d = diasHasta(g.vence);
+  return d < 0 ? { t: "Vencido", c: "bad" } : d <= 3 ? { t: d === 0 ? "Vence hoy" : `Vence en ${d} días`, c: "warn" } : { t: "Al día", c: "ok" };
+}

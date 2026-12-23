@@ -2,14 +2,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { diasHasta, fechaCorta, soles, type Paciente, type Pago } from "@/lib/consultorio";
+import { chipPago, fechaCorta, soles, type Paciente, type Pago } from "@/lib/consultorio";
 
-export function chipPago(g: Pago) {
-  if (g.estado === "pagado") return { t: "Pagado", c: "ok" };
-  if (g.estado === "comprobante") return { t: "Comprobante por confirmar", c: "warn" };
-  const d = diasHasta(g.vence);
-  return d < 0 ? { t: "Vencido", c: "bad" } : d <= 3 ? { t: d === 0 ? "Vence hoy" : `Vence en ${d} días`, c: "warn" } : { t: "Al día", c: "ok" };
-}
 
 export default function ConsPagos({ p, pagos }: { p: Paciente; pagos: Pago[] }) {
   const router = useRouter();
