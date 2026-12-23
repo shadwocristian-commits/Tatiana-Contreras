@@ -7,7 +7,7 @@ import ResetButton from "@/components/ResetButton";
 import { ACCOUNT_LABEL } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
-type U = { id: string; email: string; full_name: string | null; role: string; created_at: string; banned_until: string | null; confirmed: boolean };
+type U = { id: string; email: string; full_name: string | null; role: string; created_at: string; banned_until: string | null; confirmed: boolean; pidio_familia?: boolean };
 
 export default async function Usuarios({ searchParams }: { searchParams: Promise<{ f?: string; q?: string; ok?: string; err?: string }> }) {
   const { f = "todos", q = "", ok, err } = await searchParams;
@@ -18,7 +18,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
   const susp = (u: U) => !!u.banned_until && new Date(u.banned_until) > new Date();
   const term = q.trim().toLowerCase();
   const rows = all.filter((u) =>
-    (f === "admin" ? u.role === "admin" : f === "familia" ? u.role === "familia" : f === "publico" ? u.role === "publico" : f === "suspendidos" ? susp(u) : true) &&
+    (f === "admin" ? u.role === "admin" : f === "familia" ? u.role === "familia" : f === "publico" ? u.role === "publico" : f === "suspendidos" ? susp(u) : f === "aprobar" ? !!u.pidio_familia && u.role === "publico" : true) &&
     (!term || (u.full_name ?? "").toLowerCase().includes(term) || u.email.toLowerCase().includes(term)));
   const tab = (k: string, label: string, n: number) => <Link key={k} href={`/admin/usuarios?f=${k}`} className={f === k ? "on" : ""}>{label} · {n}</Link>;
   return (
@@ -32,6 +32,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
           {tab("familia", "Familias", all.filter((u) => u.role === "familia").length)}
           {tab("publico", "Público", all.filter((u) => u.role === "publico").length)}
           {tab("admin", "Equipo admin", all.filter((u) => u.role === "admin").length)}
+          {all.some((u) => u.pidio_familia && u.role === "publico") && tab("aprobar", "Por aprobar", all.filter((u) => u.pidio_familia && u.role === "publico").length)}
           {tab("suspendidos", "Suspendidos", all.filter(susp).length)}
         </Glass>
         <form action="/admin/usuarios" style={{ display: "flex", gap: 8 }}>
@@ -50,7 +51,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
                   <tr key={u.id}>
                     <td><span style={{ display: "flex", gap: 10, alignItems: "center" }}><span className="adm-av">{(u.full_name || u.email)[0]?.toUpperCase()}</span><b>{u.full_name || "Sin nombre"}</b></span></td>
                     <td>{u.email}</td>
-                    <td><span className={`adm-st ${isAdmin ? "warn" : ""}`}>{ACCOUNT_LABEL[u.role] ?? u.role}</span></td>
+                    <td><span className={`adm-st ${isAdmin ? "warn" : ""}`}>{ACCOUNT_LABEL[u.role] ?? u.role}</span>{u.pidio_familia && u.role === "publico" && <span className="adm-st warn" style={{ marginLeft: 6 }}>Pidió ser familia</span>}</td>
                     <td><span className={`adm-st ${s ? "bad" : u.confirmed ? "ok" : "warn"}`}>{s ? "Suspendida" : u.confirmed ? "Activa" : "Sin confirmar"}</span></td>
                     <td>
                       {isMe ? <small style={{ color: "var(--muted)" }}>Tú</small> : (

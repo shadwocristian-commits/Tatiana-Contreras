@@ -67,7 +67,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
       setBusy(false); setToken(""); setTk((k) => k + 1);
       if (err) return setError("No se pudo crear la cuenta. Revisa los datos e inténtalo otra vez.");
       if (data.session) { router.push(next); router.refresh(); }
-      else setOk("Cuenta creada. Te enviamos un enlace para confirmar tu correo: ábrelo para activar tu cuenta.");
+      else setOk(type === "familia" ? "Cuenta creada. Confirma tu correo con el enlace que te enviamos. Tu psicóloga activará después los materiales de familia." : "Cuenta creada. Te enviamos un enlace para confirmar tu correo: ábrelo para activar tu cuenta.");
     }
   }
 
@@ -80,7 +80,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
     <section id="acceso" className="access" aria-label="Acceso a tu cuenta">
       <div>
         <h2 style={{ fontSize: 28 }}>{mode === "ingresar" ? "Bienvenida de nuevo" : "Crea tu cuenta gratis"}</h2>
-        <p style={{ margin: "6px 0 0", color: "var(--muted)" }}>{mode === "ingresar" ? "Entra para ver y descargar tus materiales." : type === "familia" ? "Verás los materiales de tu psicóloga y también los abiertos para todos." : type === "publico" ? "Verás los materiales abiertos para todos." : "Descarga materiales y deja tu opinión."}</p>
+        <p style={{ margin: "6px 0 0", color: "var(--muted)" }}>{mode === "ingresar" ? "Entra para ver y descargar tus materiales." : type === "familia" ? "Tu psicóloga activará los materiales de familia. Mientras tanto verás los abiertos para todos." : type === "publico" ? "Verás los materiales abiertos para todos." : "Descarga materiales y deja tu opinión."}</p>
       </div>
       <Glass className="tabs" role="tablist">
         <button type="button" role="tab" aria-selected={mode === "ingresar"} className={mode === "ingresar" ? "on" : ""} onClick={() => setMode("ingresar")}>Ingresar</button>
