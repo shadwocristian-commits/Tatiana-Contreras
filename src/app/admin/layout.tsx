@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { createClient, getUser } from "@/lib/supabase/server";
 import AdminNav from "@/components/AdminNav";
 
-export const metadata = { title: "Panel" };
+export const metadata = { title: "Panel", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

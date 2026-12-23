@@ -12,11 +12,15 @@ export async function signOut() {
 export async function acquireProduct(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const slug = String(formData.get("slug") ?? "");
+  if (!/^[a-z0-9-]{1,120}$/.test(slug) || !/^[0-9a-f-]{36}$/i.test(id)) redirect("/tienda");
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect(`/ingresar?next=/tienda/productos/${slug}`);
   const { error } = await sb.rpc("acquire_product", { p_product: id });
-  if (error) redirect(`/tienda/productos/${slug}?error=${encodeURIComponent(error.message)}`);
+  if (error) {
+    const msg = error.message.includes("familia") ? "Este material es solo para cuentas de familia." : error.message.includes("agotado") ? "Este material está agotado por ahora." : "No se pudo obtener el material. Inténtalo de nuevo.";
+    redirect(`/tienda/productos/${slug}?aviso=${encodeURIComponent(msg)}`);
+  }
   redirect("/cuenta/mis-compras");
 }
 

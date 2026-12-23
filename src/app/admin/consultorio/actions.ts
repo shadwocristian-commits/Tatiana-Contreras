@@ -27,7 +27,7 @@ export async function enviarCierre(pid: string): Promise<Res> {
   if (!p || p.estado !== "alta" || !p.cierre_mensaje) return { ok: false, msg: "Primero cierra el proceso." };
   if (!p.email_familia) return { ok: false, msg: "Falta el correo de la familia (pestaña Familia)." };
   try {
-    await enviarCorreo(p.email_familia, `Cierre del proceso de ${p.nombre}`, `${p.cierre_mensaje}\n\nPuede ver el resumen en Mi espacio: ${SITIO}/mi-espacio`);
+    await enviarCorreo(p.email_familia, "Cierre del proceso en Vincorai", `${p.cierre_mensaje}\n\nPuede ver el resumen en Mi espacio: ${SITIO}/mi-espacio`);
   } catch { return { ok: false, msg: "No se pudo enviar el correo." }; }
   await sb.from("cons_pacientes").update({ cierre_enviado_at: new Date().toISOString() }).eq("id", pid);
   return { ok: true, msg: "Mensaje de cierre enviado." };

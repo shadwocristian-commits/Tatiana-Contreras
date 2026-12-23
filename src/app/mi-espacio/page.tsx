@@ -3,7 +3,7 @@ import { createClient, getUser } from "@/lib/supabase/server";
 import MiEspacio, { type Hijo } from "@/components/MiEspacio";
 import { Icon } from "@/components/Icons";
 
-export const metadata = { title: "Mi espacio" };
+export const metadata = { title: "Mi espacio", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function Page() {

@@ -18,6 +18,8 @@ export const dynamic = "force-dynamic";
 
 const stars = (n: number) => "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n));
 
+const AVISOS = ["Este material es solo para cuentas de familia.", "Este material está agotado por ahora.", "No se pudo obtener el material. Inténtalo de nuevo."];
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const sb = await createClient();
@@ -25,8 +27,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: data?.title ?? "Material", description: data?.description?.slice(0, 150) };
 }
 
-export default async function Ficha({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Ficha({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ aviso?: string }> }) {
   const { slug } = await params;
+  const { aviso } = await searchParams;
   const sb = await createClient();
   const { data } = await sb.from("products").select("*").eq("slug", slug).eq("is_published", true).maybeSingle();
   if (!data) {
@@ -101,6 +104,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
         </div>
         <div className="pd-info">
           <span className="tag">{p.section === "sombra" ? "Maestra sombra" : p.area === "clinica" ? "Clínica" : "Educativa"}{p.is_sample ? " · Ejemplo" : ""}</span> <span className={`mini ${p.audience === "familia" ? "m-par" : "m-pub"}`}><Icon n={p.audience === "familia" ? "family_restroom" : "groups"} />{p.audience === "familia" ? "Solo familias" : "Público en general"}</span>
+          {aviso && AVISOS.includes(aviso) && <div className="msg msg-err" role="alert" style={{ marginBottom: 12 }}>{aviso}</div>}
           <h1 style={{ fontSize: 40 }}>{p.title}</h1>
           <a href="#opiniones" style={{ fontWeight: 700 }}>
             <span className="stars" aria-hidden>{stars(p.rating_avg ?? 0)}</span>{" "}

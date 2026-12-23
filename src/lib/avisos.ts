@@ -18,7 +18,7 @@ export async function procesarAvisos(sb: SupabaseClient) {
     if (!p.email_familia) { r.sinCorreo++; continue; }
     const l = lima(s.inicio);
     try {
-      await enviarCorreo(p.email_familia, `Recordatorio: sesión de ${p.nombre} mañana a las ${l.t}`,
+      await enviarCorreo(p.email_familia, `Recordatorio: sesión de mañana a las ${l.t}`,
         `Hola, le recordamos la sesión de ${p.nombre} el ${fechaLarga(l.f)} a las ${l.t} (${s.sala}).\n${p.portal_activo ? `Puede confirmar su asistencia o pedir un cambio en Mi espacio: ${SITIO}/mi-espacio` : "Por favor confírmenos su asistencia respondiendo este correo o por WhatsApp."}\nSi necesita cambiarla, avísenos con 24 horas de anticipación.\nGracias.`);
       await sb.from("cons_sesiones").update({ recordatorio_at: new Date().toISOString() }).eq("id", s.id);
       r.sesiones++;

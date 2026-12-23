@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
+import { SITIO } from "@/lib/correo";
 import { createClient } from "@/lib/supabase/server";
 
 function done(kind: "ok" | "err", msg: string): never {
@@ -40,8 +40,7 @@ export async function sendReset(fd: FormData) {
   if (!user) done("err", "Sesión vencida.");
   const { data: me } = await sb.from("profiles").select("role").eq("id", user!.id).maybeSingle();
   if (me?.role !== "admin") done("err", "No tienes permiso.");
-  const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
+  const origin = SITIO;
   const email = String(fd.get("email"));
   const captchaToken = String(fd.get("token") ?? "");
   if (!captchaToken) done("err", "No se pudo verificar la seguridad. Inténtalo otra vez.");
