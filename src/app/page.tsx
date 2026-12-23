@@ -5,8 +5,7 @@ import AccessCard from "@/components/AccessCard";
 import AreasTabs, { type AreaItem } from "@/components/AreasTabs";
 import ProductCard from "@/components/ProductCard";
 import { Icon, TherapyIcon } from "@/components/Icons";
-import { Brand } from "@/components/Redes";
-import { CONTACTO } from "@/lib/contacto";
+import Ayuda from "@/components/Ayuda";
 import type { Category, Product } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -50,11 +49,6 @@ export default async function Home() {
               {categories.slice(0, 4).map((c) => (
                 <Link key={c.slug} href={`/tienda?cat=${c.slug}`}>{c.name.replace(/^(Estimulación de|Terapia de|Modificación de|Terapia)\s+/i, "").replace(/^Atención y Concentración$/i, "Atención")}</Link>
               ))}
-            </div>
-            <div className="trust-line">
-              <span><Icon n="bolt" />Descarga inmediata</span>
-              <span><Icon n="picture_as_pdf" />PDF para A4</span>
-              <span><Icon n="redeem" />Gratis por ahora</span>
             </div>
             {products.length > 0 && (
               <div className="hero-new" aria-label="Materiales recientes">
@@ -104,9 +98,8 @@ export default async function Home() {
             <p className="facts-line" aria-label="La tienda en cifras">
               <span><b>{total}</b>{total === 1 ? "material" : "materiales"}</span>
               <span><b>{categories.length}</b>tipos de terapia</span>
-              <span><b>PDF</b>para A4</span>
-              <span><b>Gratis</b>por ahora</span>
             </p>
+            <Ayuda href="/info/contacto#mensaje" tipo="msg" titulo="¿Dudas? Déjanos un mensaje" sub="Lo leemos y te respondemos por correo" />
           </div>
         </div>
       </section>
@@ -119,25 +112,6 @@ export default async function Home() {
           )}
         </section>
 
-        <section className="sec">
-          <div className="band" aria-labelledby="conecta-t">
-            <div className="band-h">
-              <h2 id="conecta-t" className="sec-t">Conecta con nosotros</h2>
-              <p>{CONTACTO.intro}</p>
-              <a className="btn btn-cta" href={CONTACTO.wa} target="_blank" rel="noopener noreferrer"><Brand n="wa" size={22} />Informes: {CONTACTO.telefono}</a>
-            </div>
-            <div className="band-c">
-              {CONTACTO.redes.map((r) => (
-                <a key={r.id} className={`band-card soc-${r.id}`} href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre}: ${r.usuario} (se abre en otra pestaña)`}>
-                  <span className="soc-i"><Brand n={r.id} size={26} /></span>
-                  <b>{r.nombre}</b>
-                  <small>{r.usuario}</small>
-                  <em>Seguir</em>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
       </div>
     </>
   );

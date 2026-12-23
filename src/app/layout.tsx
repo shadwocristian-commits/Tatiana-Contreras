@@ -6,7 +6,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFlotante from "@/components/WhatsAppFlotante";
 
 const SITE = "https://centroconexionesvincorai.vercel.app";
 const DESC = "Fichas, tarjetas y guías de psicología clínica y apoyo de maestra sombra, creadas por una psicóloga. Descarga inmediata.";
@@ -35,7 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
-        <WhatsAppFlotante />
       </body>
     </html>
   );

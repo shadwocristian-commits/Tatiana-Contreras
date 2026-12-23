@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Brand } from "@/components/Redes";
 import { CONTACTO } from "@/lib/contacto";
+import MensajeForm from "@/components/MensajeForm";
 
 export const metadata = { title: "Contacto", description: "Informes, consultas y redes de Vincorai, Centro de Conexiones." };
 
-export default function Contacto() {
+export default async function Contacto({ searchParams }: { searchParams: Promise<{ material?: string }> }) {
+  const material = ((await searchParams).material ?? "").slice(0, 200) || undefined;
   return (
     <div className="wrap">
       <div className="ct">
@@ -20,17 +22,18 @@ export default function Contacto() {
             ))}
           </div>
         </section>
-        <section className="ct-card" aria-labelledby="inf-t">
-          <h2 id="inf-t">Informes y consultas</h2>
-          <div className="soc">
-            <div className="soc-r soc-tel"><span className="soc-i"><Brand n="wa" /></span><span className="soc-t"><small>Teléfono y WhatsApp</small><b className="num">{CONTACTO.telefono}</b></span></div>
-            <div className="soc-r soc-mail"><span className="soc-i"><Brand n="ml" /></span><span className="soc-t"><small>Correo</small><b className="mail">{CONTACTO.correo}</b></span></div>
-          </div>
-          <div className="ct-btns">
-            <a className="btn btn-cta" href={CONTACTO.wa} target="_blank" rel="noopener noreferrer"><Brand n="wa" size={20} />Escribir por WhatsApp</a>
-            <a className="btn btn-cta-o" href={CONTACTO.tel}><Brand n="ph" size={20} />Llamar</a>
-            <a className="btn btn-cta-o" href={`mailto:${CONTACTO.correo}`}><Brand n="ml" size={20} />Escribir correo</a>
-          </div>
+        <section className="ct-card" id="mensaje" aria-labelledby="inf-t">
+          <h2 id="inf-t">Déjanos un mensaje</h2>
+          <p className="ct-note" style={{ marginTop: -6 }}>Lo leemos y te respondemos por correo.</p>
+          <MensajeForm material={material} />
+          <a className="info-row" href={CONTACTO.wa} target="_blank" rel="noopener noreferrer">
+            <Brand n="wa" size={26} />
+            <span><b>¿Problemas con tu contraseña o sesión?</b><small>Escríbenos por WhatsApp: {CONTACTO.telefono}</small></span>
+          </a>
+          <a className="info-row" href={`mailto:${CONTACTO.correo}`}>
+            <Brand n="ml" size={26} />
+            <span><b>Correo</b><small className="mail">{CONTACTO.correo}</small></span>
+          </a>
           <p className="ct-note">¿Un problema con tu compra? También puedes usar el <Link href="/libro-de-reclamaciones"><b>Libro de Reclamaciones</b></Link>.</p>
         </section>
       </div>

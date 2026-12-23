@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icons";
-import { RedesLista } from "./Redes";
+import FooterRedes from "./FooterRedes";
 
 export default function Footer() {
   return (
@@ -26,11 +26,8 @@ export default function Footer() {
             <Link href="/info/privacidad"><Icon n="lock" />Política de privacidad</Link>
             <Link href="/libro-de-reclamaciones"><Icon n="menu_book" />Libro de Reclamaciones</Link>
           </div>
-          <div>
-            <h3>Síguenos</h3>
-            <RedesLista />
-          </div>
         </div>
+        <FooterRedes />
         <p className="aviso">
           © {new Date().getFullYear()} Vincorai, Centro de Conexiones. Los materiales son recursos de apoyo y no reemplazan la evaluación, el diagnóstico ni el tratamiento de un profesional. Si estás en una crisis, llama a la Línea 113 (MINSA) o a emergencias.
         </p>

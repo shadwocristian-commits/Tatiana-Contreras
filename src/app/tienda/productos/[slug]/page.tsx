@@ -11,6 +11,7 @@ import SaveButton from "@/components/SaveButton";
 import ShareButton from "@/components/ShareButton";
 import { Icon } from "@/components/Icons";
 import { RedesFranja } from "@/components/Redes";
+import Ayuda from "@/components/Ayuda";
 import type { Product, Review } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -121,6 +122,7 @@ export default async function Ficha({ params }: { params: Promise<{ slug: string
           {p.includes?.length > 0 && (<><h3>Qué incluye</h3><ul>{p.includes.map((x, i) => <li key={i}>{x}</li>)}</ul></>)}
           {p.how_to_use?.length > 0 && (<><h3>Cómo usarlo</h3><ol>{p.how_to_use.map((x, i) => <li key={i}>{x}</li>)}</ol></>)}
           <p style={{ fontSize: 14, margin: 0 }}>Uso personal o profesional propio, sin reventa.</p>
+          <Ayuda href={`/info/contacto?material=${encodeURIComponent(p.title)}#mensaje`} tipo="msg" titulo="¿Dudas con este material?" sub="Déjanos un comentario y lo atendemos" />
         </div>
       </div>
 

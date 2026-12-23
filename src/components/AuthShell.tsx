@@ -1,5 +1,7 @@
 import AccessCard from "./AccessCard";
 import { Icon } from "./Icons";
+import Ayuda from "./Ayuda";
+import { CONTACTO } from "@/lib/contacto";
 
 export default function AuthShell({ initial, next }: { initial: "ingresar" | "registro"; next?: string }) {
   return (
@@ -14,7 +16,7 @@ export default function AuthShell({ initial, next }: { initial: "ingresar" | "re
           <li><Icon n="star" />Califica y comenta lo que usaste</li>
         </ol>
       </section>
-      <div className="auth-f"><AccessCard initial={initial} next={next} /></div>
+      <div className="auth-f"><AccessCard initial={initial} next={next} /><Ayuda href={CONTACTO.wa} externo tipo="wa" titulo="¿Problemas con tu contraseña o sesión?" sub={`Escríbenos por WhatsApp: ${CONTACTO.telefono}`} /></div>
     </div>
   );
 }
