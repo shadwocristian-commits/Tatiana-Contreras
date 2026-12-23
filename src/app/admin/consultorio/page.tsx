@@ -12,6 +12,16 @@ export const dynamic = "force-dynamic";
 const SEL = "id,paciente_id,psicologa_id,inicio,fin,sala,estado,cambio_pedido,paciente:cons_pacientes(id,nombre,telefono,apoderado)";
 
 export default async function Hoy() {
+  try {
+    return await Contenido();
+  } catch (e) {
+    const msg = e instanceof Error ? `${e.name}: ${e.message}\n${(e.stack ?? "").split("\n").slice(1, 4).join("\n")}` : String(e);
+    console.error("Consultorio Hoy:", e);
+    return <div className="adm-c" role="alert"><h2 style={{ margin: 0 }}>No se pudo cargar Hoy</h2><pre style={{ whiteSpace: "pre-wrap", fontSize: 13, margin: 0 }}>{msg}</pre></div>;
+  }
+}
+
+async function Contenido() {
   const sb = await createClient();
   const hoy = hoyLima(), man = addDias(hoy, 1);
   const [dia, pas, espera, act, pagosQ, tareasQ, cambiosQ] = await Promise.all([
