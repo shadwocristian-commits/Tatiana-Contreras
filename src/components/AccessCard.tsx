@@ -45,7 +45,14 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
       const { error: err } = await sb.auth.signInWithPassword({ email, password, options: { captchaToken: token } });
       setBusy(false);
       if (err) {
-        const n = fails + 1; setFails(n); setToken(""); setTk((k) => k + 1);
+        const code = (err as { code?: string }).code ?? "";
+        const st = (err as { status?: number }).status;
+        setToken(""); setTk((k) => k + 1);
+        if (code.includes("captcha")) { setTsVisible(true); return setError("No pudimos verificar que eres una persona. Espera a que la verificación termine, márcala si aparece y vuelve a pulsar Ingresar. Si no avanza, recarga la página o abre la web en Chrome sin bloqueadores."); }
+        if (code === "email_not_confirmed") return setError("Falta confirmar tu correo. Revisa tu bandeja y spam y abre el enlace que te enviamos.");
+        if (st === 429 || code.includes("rate")) return setError("Hiciste varios intentos seguidos. Espera unos minutos y vuelve a intentarlo.");
+        if (code && code !== "invalid_credentials") return setError("No pudimos iniciar tu sesión en este momento. Inténtalo de nuevo en unos minutos.");
+        const n = fails + 1; setFails(n);
         if (n >= 5) { setUntil(Date.now() + 60000); setFails(0); return setError("Demasiados intentos. Espera 1 minuto."); }
         return setError("Correo o contraseña incorrectos.");
       }
@@ -116,7 +123,7 @@ export default function AccessCard({ initial = "ingresar", next = "/tienda" }: {
             <span>Acepto los <Link href="/info/terminos" target="_blank" style={{ textDecoration: "underline" }}>términos y condiciones</Link> y la <Link href="/info/privacidad" target="_blank" style={{ textDecoration: "underline" }}>política de privacidad</Link>.</span>
           </label>
         )}
-        <Turnstile key={tk} onToken={setToken} onError={onTsError} visible={tsVisible} />
+        <Turnstile key={tk} onToken={setToken} onError={onTsError} visible />
         {error && <div className="msg msg-err" role="alert"><Icon n="error" />{error}</div>}
         {ok && <div className="msg msg-ok" role="status"><Icon n="check_circle" />{ok}</div>}
         <button className="btn btn-pri" type="submit" disabled={busy}>{busy ? "Un momento…" : mode === "ingresar" ? "Ingresar" : type === "familia" ? "Crear cuenta de familia" : "Crear cuenta"}</button>

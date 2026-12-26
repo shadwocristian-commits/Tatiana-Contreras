@@ -35,7 +35,7 @@ export default function Recuperar() {
       <p style={{ color: "var(--muted)" }}>Escribe tu correo y te enviaremos un enlace seguro.</p>
       <form onSubmit={submit} style={{ display: "grid", gap: 14, marginTop: 12 }}>
         <label className="field">Correo<input name="email" type="email" required autoComplete="email" placeholder="tucorreo@ejemplo.com" /></label>
-        <Turnstile key={tk} onToken={setToken} />
+        <Turnstile key={tk} onToken={setToken} visible />
         {msg && <div className={`msg ${msg.ok ? "msg-ok" : "msg-err"}`} role="status"><Icon n={msg.ok ? "check_circle" : "error"} />{msg.t}</div>}
         <button className="btn btn-pri" disabled={busy}>{busy ? "Enviando…" : "Enviar enlace"}</button>
         <Link href="/ingresar" style={{ fontWeight: 700, textDecoration: "underline" }}>Volver a ingresar</Link>
