@@ -879,3 +879,18 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
 .tr-skip{border:0;background:transparent;color:var(--muted);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
 .adm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.tr-hl{transition:none}}
+
+/* Consentimiento de la familia (Mi espacio) */
+.cf{max-width:500px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.cf-h{background:var(--sage-l);padding:22px 22px 18px;border-bottom:1px solid var(--line)}
+.cf-k{display:flex;align-items:center;gap:8px;color:var(--cacao);font-size:13px;font-weight:800;margin-bottom:8px}
+.cf-h h1{font-size:32px;margin:0 0 8px}.cf-h p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.cf-b{padding:20px 22px 22px}.cf-p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}.cf-p b{color:var(--ink)}
+.cf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.cf-chips span{background:var(--honey-l);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.cf-t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cacao);margin:16px 0 8px}
+.cf-o{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45;padding:11px 12px;border:1.5px solid var(--sage);border-radius:16px;background:#fff;margin:0 0 8px;cursor:pointer}
+.cf-o.opc{border-color:var(--line)}.cf-o.on{background:var(--sage-l);border-color:var(--cacao)}
+.cf-o input{width:22px;height:22px;accent-color:var(--cacao);margin-top:0;flex:none}
+.cf-n{display:flex;gap:10px;background:var(--coral-l);border-radius:16px;padding:12px 14px;margin:14px 0 18px;font-size:13px;line-height:1.5}.cf-n .ms{color:var(--cta);flex:none}
+.cf-bt{width:100%;min-height:48px}.cf-no{width:100%;min-height:44px;margin-top:8px;border-radius:999px;border:2px solid transparent;background:transparent;color:var(--cacao);font:800 15px 'Nunito',sans-serif;cursor:pointer}.cf-no:hover{background:var(--sage-l)}
+@media (max-width:560px){.cf-h{padding:18px 16px 14px}.cf-b{padding:16px}.cf-h h1{font-size:28px}}

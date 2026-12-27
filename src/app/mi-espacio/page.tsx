@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient, getUser } from "@/lib/supabase/server";
 import MiEspacio, { type Hijo } from "@/components/MiEspacio";
+import ConsentimientoFamilia from "@/components/ConsentimientoFamilia";
 import { Icon } from "@/components/Icons";
 
 export const metadata = { title: "Mi espacio", robots: { index: false, follow: false } };
@@ -10,6 +11,9 @@ export default async function Page() {
   const user = await getUser();
   if (!user) redirect("/ingresar?next=/mi-espacio");
   const sb = await createClient();
+  const { data: pend } = await sb.rpc("fam_consentimiento");
+  const pendientes = (Array.isArray(pend) ? pend : []) as { id: string; nombre: string }[];
+  if (pendientes.length) return <ConsentimientoFamilia pendientes={pendientes} />;
   const { data } = await sb.rpc("mi_espacio");
   const hijos = (Array.isArray(data) ? data : []) as Hijo[];
   if (!hijos.length)
