@@ -4,7 +4,7 @@ import { Icon } from "./Icons";
 
 export type Paso = { t: string; titulo: string; texto: string };
 
-export default function Tour({ pasos, clave, etiqueta = "Guía" }: { pasos: Paso[]; clave: string; etiqueta?: string }) {
+export default function Tour({ pasos, clave, etiqueta = "Guía", retraso = 700 }: { pasos: Paso[]; clave: string; etiqueta?: string; retraso?: number }) {
   const [on, setOn] = useState(false);
   const [i, setI] = useState(0);
   const [lista, setLista] = useState<Paso[]>([]);
@@ -27,8 +27,8 @@ export default function Tour({ pasos, clave, etiqueta = "Guía" }: { pasos: Paso
   useEffect(() => {
     let visto = false;
     try { visto = localStorage.getItem(clave) === "1"; } catch {}
-    if (!visto) { const id = setTimeout(abrir, 700); return () => clearTimeout(id); }
-  }, [clave, abrir]);
+    if (!visto) { const id = setTimeout(() => { if (!document.querySelector(".tr-ov")) abrir(); }, retraso); return () => clearTimeout(id); }
+  }, [clave, abrir, retraso]);
 
   const medir = useCallback(() => {
     const p = lista[i]; if (!p) return;
@@ -46,9 +46,10 @@ export default function Tour({ pasos, clave, etiqueta = "Guía" }: { pasos: Paso
     if (!on) return;
     const el = document.querySelector(`[data-tour="${lista[i]?.t}"]`) as HTMLElement | null;
     el?.scrollIntoView({ block: "center", behavior: "auto" });
-    const id = setTimeout(medir, 60);
+    const ids = [60, 350, 800].map((ms) => setTimeout(medir, ms));
     window.addEventListener("resize", medir);
-    return () => { clearTimeout(id); window.removeEventListener("resize", medir); };
+    window.addEventListener("scroll", medir, { passive: true });
+    return () => { ids.forEach(clearTimeout); window.removeEventListener("resize", medir); window.removeEventListener("scroll", medir); };
   }, [on, i, lista, medir]);
 
   useEffect(() => {

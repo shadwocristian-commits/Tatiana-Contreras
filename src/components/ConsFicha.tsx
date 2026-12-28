@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Icon } from "./Icons";
@@ -7,8 +7,14 @@ import { Paquete } from "./ConsPacientes";
 import ConsTareas from "./ConsTareas";
 import ConsPagos from "./ConsPagos";
 import ConsFamilia from "./ConsFamilia";
+import Tour, { type Paso } from "./Tour";
 import { enviarCierre } from "@/app/admin/consultorio/actions";
 import { ESTADO_LABEL, NIVELES, fechaCorta, lima, type Meta, type Nota, type Obs, type Pago, type Paciente, type Sesion, type Tarea } from "@/lib/consultorio";
+
+const PASOS_F: Paso[] = [
+  { t: "f-pagos", titulo: "Pagos con fechas", texto: "Al crear un cobro eliges el día en que vence. Cuando la familia paga, pulsas Marcar pagado y eliges qué día pagó. Si pasa la fecha, el cobro aparece como Vencido." },
+  { t: "f-historial", titulo: "Quitar sesiones canceladas", texto: "En el Historial, cada sesión cancelada tiene el botón Quitar. Pide confirmación y queda anotado en el registro de cambios. Las sesiones realizadas no se pueden quitar. Con Ver canceladas las muestras u ocultas." },
+];
 
 type Tab = "resumen" | "notas" | "metas" | "tareas" | "pagos" | "familia" | "proceso";
 const TABS: [Tab, string, string][] = [["resumen", "Resumen", "person"], ["notas", "Notas", "edit_note"], ["metas", "Metas", "flag"], ["tareas", "Tareas", "checklist"], ["pagos", "Pagos", "payments"], ["familia", "Familia", "family_restroom"], ["proceso", "Proceso", "task_alt"]];
@@ -17,6 +23,13 @@ export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, ob
   const router = useRouter();
   const [tab, setTab] = useState<Tab>(t0);
   const [msg, setMsg] = useState(""); const [ok, setOk] = useState(""); const [busy, setBusy] = useState(false);
+  const [verCan, setVerCan] = useState(true); const [quitando, setQuitando] = useState<Sesion | null>(null);
+  useEffect(() => {
+    if (!quitando) return;
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") setQuitando(null); };
+    document.addEventListener("keydown", k);
+    return () => document.removeEventListener("keydown", k);
+  }, [quitando]);
   const realizadas = sesiones.filter((s) => s.estado === "realizada");
   const proximas = sesiones.filter((s) => (s.estado === "programada" || s.estado === "confirmada") && Date.parse(s.inicio) >= Date.now()).reverse();
   const conNota = new Set(notas.map((n) => n.sesion_id));
@@ -29,6 +42,15 @@ export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, ob
     if (error) { setMsg(mal); return false; }
     setOk(bien); router.refresh(); return true;
   }
+  const historial = sesiones.filter((s) => !proximas.includes(s));
+  const nCan = historial.filter((s) => s.estado === "cancelada").length;
+  async function quitar(s: Sesion) {
+    setBusy(true); setMsg(""); setOk("");
+    const { data, error } = await sb().from("cons_sesiones").delete().eq("id", s.id).eq("estado", "cancelada").select("id");
+    setBusy(false); setQuitando(null);
+    if (error || !data?.length) { setMsg("No se pudo quitar la sesión. Solo se pueden quitar las canceladas."); return; }
+    setOk("Sesión quitada del historial."); router.refresh();
+  }
   const aviso = <>{msg && <div className="adm-msg err" role="alert">{msg}</div>}{ok && <div className="adm-msg ok" role="status">{ok}</div>}</>;
 
   return (
@@ -38,9 +60,10 @@ export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, ob
         <div className="cn-pi"><h2 style={{ fontSize: 26 }}>{p.nombre}</h2>
           <span className="cn-m">{[p.edad ? `${p.edad} años` : "", p.apoderado ?? "", p.telefono ?? ""].filter(Boolean).join(" · ")}</span></div>
         <span className={`adm-st ${p.estado === "activo" ? "ok" : "warn"}`}>{p.estado === "activo" ? "Activo" : p.estado === "pausa" ? "En pausa" : "Alta"}</span>
+        <span data-tour="f-ayuda"><Tour pasos={PASOS_F} clave="vincorai-guia-ficha-v2" etiqueta="Guía de la ficha" retraso={1600} /></span>
       </div>
       <nav className="cn-tabs cn-ft" aria-label="Ficha">
-        {TABS.map(([k, l, i]) => <button key={k} type="button" className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); setOk(""); }}><Icon n={i} size={20} />{l}</button>)}
+        {TABS.map(([k, l, i]) => <button key={k} type="button" data-tour={k === "pagos" ? "f-pagos" : undefined} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); setOk(""); }}><Icon n={i} size={20} />{l}</button>)}
       </nav>
 
       {tab === "resumen" && (
@@ -65,8 +88,13 @@ export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, ob
             <h2 style={{ marginTop: 10 }}>Próximas sesiones</h2>
             <div className="cn-pl">{proximas.slice(0, 5).map((s) => <div key={s.id}><span>{fechaCorta(lima(s.inicio).f)} · {lima(s.inicio).t}<small>{s.sala}</small></span><span className={`adm-st cn-e-${s.estado}`}>{ESTADO_LABEL[s.estado]}</span></div>)}
               {!proximas.length && <p className="cn-m" style={{ margin: 0 }}>No hay sesiones por venir. Agéndalas en la Agenda.</p>}</div>
-            <h2 style={{ marginTop: 10 }}>Historial</h2>
-            <div className="cn-pl">{sesiones.filter((s) => !proximas.includes(s)).slice(0, 8).map((s) => <div key={s.id}><span>{fechaCorta(lima(s.inicio).f)} · {lima(s.inicio).t}<small>{s.sala}</small></span><span className={`adm-st cn-e-${s.estado}`}>{ESTADO_LABEL[s.estado]}</span></div>)}
+            <div className="cn-hh">
+              <h2 data-tour="f-historial">Historial</h2>
+              {nCan > 0 && <label className="cn-sw"><input type="checkbox" role="switch" checked={verCan} onChange={(e) => setVerCan(e.target.checked)} /><span className="cn-sw-t" aria-hidden="true" />Ver canceladas ({nCan})</label>}
+            </div>
+            <div className="cn-pl">{historial.filter((s) => verCan || s.estado !== "cancelada").slice(0, 8).map((s) => <div key={s.id} style={{ flexWrap: "wrap" }}><span style={{ minWidth: 170 }}>{fechaCorta(lima(s.inicio).f)} · {lima(s.inicio).t}<small>{s.sala}</small></span>
+              <span className="cn-row" style={{ gap: 8, alignItems: "center" }}><span className={`adm-st cn-e-${s.estado}`}>{ESTADO_LABEL[s.estado]}</span>
+                {s.estado === "cancelada" && <button type="button" className="cn-q" onClick={() => setQuitando(s)}><Icon n="delete" size={18} />Quitar</button>}</span></div>)}
               {sesiones.length === proximas.length && <p className="cn-m" style={{ margin: 0 }}>Aún no hay historial.</p>}</div>
           </div>
         </div>
@@ -99,6 +127,17 @@ export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, ob
       {tab === "familia" && <ConsFamilia p={p} obs={obs} />}
 
       {tab === "proceso" && <Proceso p={p} busy={busy} aviso={aviso} run={run} sb={sb} />}
+      {quitando && (
+        <div className="cn-dov" role="presentation" onClick={() => !busy && setQuitando(null)}>
+          <div className="cn-dlg" role="alertdialog" aria-modal="true" aria-labelledby="q-t" onClick={(e) => e.stopPropagation()}>
+            <h3 id="q-t">¿Quitar esta sesión?</h3>
+            <div className="cn-pl"><div><span>{fechaCorta(lima(quitando.inicio).f)} · {lima(quitando.inicio).t}<small>{quitando.sala}</small></span><span className="adm-st cn-e-cancelada">{ESTADO_LABEL.cancelada}</span></div></div>
+            <p>Se quita del historial de {p.nombre}. Queda anotado en el registro de cambios, para que no se pierda el rastro.</p>
+            <button type="button" className="btn cn-del" disabled={busy} onClick={() => quitar(quitando)}>Sí, quitar</button>
+            <button type="button" className="btn" autoFocus disabled={busy} onClick={() => setQuitando(null)}>No, dejarla</button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

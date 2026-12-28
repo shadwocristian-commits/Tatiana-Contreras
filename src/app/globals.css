@@ -894,3 +894,27 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
 .cf-n{display:flex;gap:10px;background:var(--coral-l);border-radius:16px;padding:12px 14px;margin:14px 0 18px;font-size:13px;line-height:1.5}.cf-n .ms{color:var(--cta);flex:none}
 .cf-bt{width:100%;min-height:48px}.cf-no{width:100%;min-height:44px;margin-top:8px;border-radius:999px;border:2px solid transparent;background:transparent;color:var(--cacao);font:800 15px 'Nunito',sans-serif;cursor:pointer}.cf-no:hover{background:var(--sage-l)}
 @media (max-width:560px){.cf-h{padding:18px 16px 14px}.cf-b{padding:16px}.cf-h h1{font-size:28px}}
+
+/* Consultorio: fechas de cobro, quitar sesiones canceladas */
+.cn-fd{display:grid;gap:8px}.cn-req{color:var(--cta)}
+.cn-qk{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cn-qk button{min-height:38px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:800 14px 'Nunito',sans-serif;cursor:pointer}
+.cn-qk button.on,.cn-qk button:hover{border-color:var(--cacao);background:var(--sage-l);color:var(--cacao)}
+.cn-nt{background:var(--sage-l);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+.cn-late{color:#9A4300!important;font-weight:700}
+.cn-pl>div.cn-pg-on{outline:2px solid var(--cacao)}
+.cn-pay{display:grid;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.cn-pay label{display:grid;gap:5px;font-weight:800;font-size:14px}
+.cn-hh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}.cn-hh h2{margin:0}
+.cn-sw{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px;position:relative}
+.cn-sw input{position:absolute;opacity:0;width:46px;height:26px;margin:0;cursor:pointer;right:0;top:50%;transform:translateY(-50%);z-index:1}
+.cn-sw-t{order:2;width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .15s;flex:none}
+.cn-sw-t::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.cn-sw input:checked+.cn-sw-t{background:var(--cacao)}.cn-sw input:checked+.cn-sw-t::after{left:23px}
+.cn-sw input:focus-visible+.cn-sw-t{outline:3px solid var(--honey);outline-offset:2px}
+.cn-q{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:2px solid var(--danger);border-radius:999px;background:#fff;color:var(--danger);font:800 14px 'Nunito',sans-serif;cursor:pointer}
+.cn-dov{position:fixed;inset:0;z-index:210;background:rgba(47,58,32,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.cn-dlg{background:#fff;border-radius:22px;padding:24px;width:100%;max-width:420px;display:grid;gap:14px;box-shadow:0 18px 40px rgba(47,58,32,.28)}
+.cn-dlg h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:var(--ink);margin:0}.cn-dlg p{margin:0;line-height:1.5}
+.cn-dlg .btn{width:100%;justify-content:center}
+.cn-dlg .cn-del{background:var(--danger);border-color:var(--danger);color:#fff}
