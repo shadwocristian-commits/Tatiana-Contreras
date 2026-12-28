@@ -50,7 +50,7 @@ export default function ConsAgenda({ lunes, hoy, sesiones, bloqueos, pacientes, 
 
   async function estado(s: Sesion, est: string) {
     setBusy(true); setMsg("");
-    const { error } = await createClient().from("cons_sesiones").update({ estado: est, ...(est === "cancelada" ? {} : {}) }).eq("id", s.id);
+    const { error } = await createClient().from("cons_sesiones").update({ estado: est }).eq("id", s.id);
     setBusy(false);
     if (error) return setMsg(errorAgenda(error));
     router.refresh();

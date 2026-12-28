@@ -18,7 +18,7 @@ export default function ConsTareas({ p, tareas, productos }: { p: Paciente; tare
     if (error) return setMsg("No se pudo guardar la tarea.");
     setProd(""); setTit(""); setInd(""); setVence(""); router.refresh();
   }
-  async function revisar(id: string) { await createClient().from("cons_tareas").update({ revisada: true }).eq("id", id); router.refresh(); }
+  async function revisar(id: string) { const { error } = await createClient().from("cons_tareas").update({ revisada: true }).eq("id", id); if (error) return setMsg("No se pudo marcar como revisada."); router.refresh(); }
   return (
     <div className="cn-2">
       <form className="adm-c cn-card cn-form" onSubmit={crear}>

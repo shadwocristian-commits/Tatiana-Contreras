@@ -36,7 +36,7 @@ export default function ConsFamilia({ p, obs }: { p: Paciente; obs: Obs[] }) {
         <span className={`adm-st ${p.portal_activo ? "ok" : ""}`} style={{ justifySelf: "start" }}>{p.portal_activo ? "Activo" : "Apagado"}</span>
         {p.portal_activo ? (
           <>
-            <p className="cn-m" style={{ margin: 0 }}>Activado el {p.portal_consent_at ? fechaCorta(lima(p.portal_consent_at).f) : ""}. La familia ve sus sesiones, tareas, pagos y los resúmenes que marcaste como publicables. Nunca ve tus notas privadas.</p>
+            <p className="cn-m" style={{ margin: 0 }}>Activado el {p.portal_consent_at ? fechaCorta(lima(p.portal_consent_at).f) : ""}. La familia ve sus sesiones, tareas, pagos y los resúmenes que marcaste como publicables. Nunca ve tus notas privadas. La primera vez que entra, la familia lee y acepta el consentimiento digital; hasta entonces no ve nada de su hijo o hija.</p>
             <button type="button" className="btn" disabled={busy} onClick={apagar} style={{ justifySelf: "start" }}>Desactivar Mi espacio</button>
           </>
         ) : (

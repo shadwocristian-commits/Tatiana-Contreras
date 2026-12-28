@@ -14,9 +14,8 @@ export default async function Hoy() {
   try {
     return await Contenido();
   } catch (e) {
-    const msg = e instanceof Error ? `${e.name}: ${e.message}\n${(e.stack ?? "").split("\n").slice(1, 4).join("\n")}` : String(e);
     console.error("Consultorio Hoy:", e);
-    return <div className="adm-c" role="alert"><h2 style={{ margin: 0 }}>No se pudo cargar Hoy</h2><pre style={{ whiteSpace: "pre-wrap", fontSize: 13, margin: 0 }}>{msg}</pre></div>;
+    return <div className="adm-c" role="alert"><h2 style={{ margin: 0 }}>No se pudo cargar Hoy</h2><p style={{ margin: 0 }}>Actualiza la página. Si sigue igual, avísale a quien administra el sitio.</p></div>;
   }
 }
 
