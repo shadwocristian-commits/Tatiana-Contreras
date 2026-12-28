@@ -39,8 +39,8 @@ export default function ConsentimientoFamilia({ pendientes }: { pendientes: Pend
           <p>Para cuidar a {pendientes.length > 1 ? "tus hijos" : "tu hijo o hija"} necesitamos tu permiso. Son dos casillas y un toque.</p>
         </div>
         <div className="cf-b">
-          <p className="cf-p">Tatiana Contreras Jacovi guardará datos de salud de {nombres ? <b>{nombres}</b> : "tu hijo o hija"} solo para su acompañamiento. Nadie más los ve.</p>
-          <div className="cf-chips">{["Notas de sesión", "Metas", "Tareas", "Asistencia", "Pagos"].map((t) => <span key={t}>{t}</span>)}</div>
+          <p className="cf-p">Tatiana Contreras Jacovi guardará datos de salud de {nombres ? <b>{nombres}</b> : "tu hijo o hija"} solo para su acompañamiento. Nadie más los ve. Si subes trabajos de tu hijo o hija (fotos, PDF o Word), solo los ve su psicóloga y se borran 90 días después de revisados.</p>
+          <div className="cf-chips">{["Notas de sesión", "Metas", "Tareas", "Asistencia", "Pagos", "Trabajos y fotos"].map((t) => <span key={t}>{t}</span>)}</div>
 
           <div className="cf-t">Obligatorio</div>
           <label className={`cf-o${autoriza ? " on" : ""}`}><input type="checkbox" checked={autoriza} onChange={(e) => setAutoriza(e.target.checked)} /><span>Autorizo el tratamiento de los datos de salud de mi hijo o hija (Ley 29733).</span></label>

@@ -5,10 +5,13 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Icon } from "./Icons";
 import Tour, { type Paso } from "./Tour";
+import TrabajosFamilia from "./TrabajosFamilia";
+import type { Archivo } from "@/lib/trabajos";
 
 const PASOS: Paso[] = [
   { t: "sesion", titulo: "Tu próxima sesión", texto: "Confirma con Asistiremos o pide un cambio avisando con 24 horas." },
   { t: "tareas", titulo: "Tareas y pagos", texto: "Responde la tarea de tu psicóloga y sube aquí la captura de tu pago." },
+  { t: "tr-archivos", titulo: "Trabajos y fotos", texto: "En cada tarea puedes subir fotos, PDF o Word para que tu psicóloga los revise. Antes marcas la autorización." },
   { t: "pestanas", titulo: "Todo en 4 pestañas", texto: "Inicio, Avance, Tareas y Pagos. Ahí ves el progreso de tu hijo o hija." },
 ];
 import { ANIMO_LABEL, NIVELES, OBS_LABEL, RESP_LABEL, diasHasta, fechaCorta, fechaLarga, lima, soles } from "@/lib/consultorio";
@@ -23,7 +26,9 @@ export type Hijo = {
 type Tab = "inicio" | "avance" | "tareas" | "pagos";
 const MAX = 5 * 1024 * 1024;
 
-export default function MiEspacio({ hijos, uid }: { hijos: Hijo[]; uid: string }) {
+export type Trabajos = { archivos: Archivo[]; comentarios: { tarea_id: string; texto: string }[] };
+
+export default function MiEspacio({ hijos, uid, trabajos }: { hijos: Hijo[]; uid: string; trabajos?: Trabajos | null }) {
   const router = useRouter();
   const [i, setI] = useState(0);
   const [tab, setTab] = useState<Tab>("inicio");
@@ -66,7 +71,7 @@ export default function MiEspacio({ hijos, uid }: { hijos: Hijo[]; uid: string }
 
   return (
     <div className="wrap me" style={{ padding: "24px 20px 72px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}><h1 style={{ fontSize: 36, margin: "0 0 4px" }}>Mi espacio</h1><Tour pasos={PASOS} clave="vincorai-guia-mi-espacio" /></div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}><h1 style={{ fontSize: 36, margin: "0 0 4px" }}>Mi espacio</h1><Tour pasos={PASOS} clave="vincorai-guia-mi-espacio-v2" /></div>
       {hijos.length > 1 ? (
         <div className="me-kids" role="tablist" aria-label="Hijos">
           {hijos.map((x, k) => <button key={x.id} role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => { setI(k); setMsg(null); }}>{x.nombre.split(" ")[0]}</button>)}
@@ -172,6 +177,7 @@ export default function MiEspacio({ hijos, uid }: { hijos: Hijo[]; uid: string }
                     <button className="btn btn-ok" disabled={busy || !f.r} onClick={() => rpc("fam_tarea", { p_tarea: t.id, p_respuesta: f.r, p_animo: f.a || null, p_comentario: f.c || null }, "Respuesta enviada. ¡Gracias!")}>Enviar respuesta</button>
                   </div>
                 )}
+                {trabajos && <TrabajosFamilia pacienteId={h.id} tareaId={t.id} revisada={t.revisada} archivos={trabajos.archivos.filter((a) => a.tarea_id === t.id)} comentario={trabajos.comentarios.find((c) => c.tarea_id === t.id)?.texto ?? null} />}
               </section>
             );
           })}

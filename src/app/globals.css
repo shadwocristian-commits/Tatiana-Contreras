@@ -918,3 +918,19 @@ a[href="/cuenta/recuperar"]{display:inline-flex!important;align-items:center;min
 .cn-dlg h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:var(--ink);margin:0}.cn-dlg p{margin:0;line-height:1.5}
 .cn-dlg .btn{width:100%;justify-content:center}
 .cn-dlg .cn-del{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* Trabajos y fotos (familia y psicóloga) */
+.tb{display:grid;gap:8px;margin-top:10px}
+.tb-h{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;color:var(--ink,#2F3A20);margin:6px 0 0}
+.tb-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tb-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#EDF2DC;border:1px solid #E8E0C8;border-radius:12px;padding:8px 10px}
+.tb-n{display:grid;min-width:0;flex:1 1 140px}
+.tb-n b{font-size:14px;overflow-wrap:anywhere}
+.tb-n small,.tb-up small{color:#5F6650}
+.tb-x{color:#B3321E}
+.tb-up{display:grid;gap:8px;justify-items:start}
+.tb-ok{font-size:14px}
+.tb-rev{display:flex;align-items:center;gap:6px;margin:0;font-weight:700;color:#566F2B}
+.tb-com{margin:0;background:#FAEBC8;border-radius:12px;padding:8px 10px}
+.tb-c{display:grid;gap:4px;font-weight:700}
+.tb-op{display:grid;gap:6px;background:#FFF8E9;border:1px dashed #B9CC8A;border-radius:12px;padding:10px}

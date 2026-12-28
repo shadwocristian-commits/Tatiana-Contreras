@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { timingSafeEqual } from "node:crypto";
 import { procesarAvisos } from "@/lib/avisos";
+import { limpiarTrabajos } from "@/lib/limpieza";
 
 function igual(a: string, b: string) {
   const x = Buffer.from(a), y = Buffer.from(b);
@@ -16,6 +17,6 @@ export async function GET(req: Request) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) return Response.json({ ok: false, error: "Falta SUPABASE_SERVICE_ROLE_KEY" }, { status: 500 });
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, key, { auth: { persistSession: false } });
-  try { return Response.json({ ok: true, ...(await procesarAvisos(sb)) }); }
+  try { const limpieza = await limpiarTrabajos(sb).catch(() => ({ borrados: 0 })); return Response.json({ ok: true, ...(await procesarAvisos(sb)), limpieza }); }
   catch (e) { return Response.json({ ok: false, error: e instanceof Error ? e.message : "Error" }, { status: 500 }); }
 }

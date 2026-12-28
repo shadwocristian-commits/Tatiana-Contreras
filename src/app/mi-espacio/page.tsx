@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient, getUser } from "@/lib/supabase/server";
-import MiEspacio, { type Hijo } from "@/components/MiEspacio";
+import MiEspacio, { type Hijo, type Trabajos } from "@/components/MiEspacio";
 import ConsentimientoFamilia from "@/components/ConsentimientoFamilia";
 import { Icon } from "@/components/Icons";
 
@@ -23,5 +23,7 @@ export default async function Page() {
         <div className="msg" role="status"><Icon n="info" />Tu espacio aún no está activado. Pide a tu psicóloga que lo active con el correo de esta cuenta.</div>
       </div>
     );
-  return <MiEspacio hijos={hijos} uid={user.id} />;
+  const { data: tr, error: trErr } = await sb.rpc("fam_trabajos");
+  const trabajos = !trErr && tr && Array.isArray((tr as Trabajos).archivos) ? (tr as Trabajos) : null;
+  return <MiEspacio hijos={hijos} uid={user.id} trabajos={trabajos} />;
 }

@@ -11,7 +11,7 @@ export type Paciente = {
   estado: "activo" | "pausa" | "alta"; cierre_mensaje: string | null; cerrado_at: string | null;
   portal_activo: boolean; portal_consent_at: string | null; email_familia: string | null; cierre_enviado_at: string | null;
 };
-export type Tarea = { id: string; paciente_id: string; product_id: string | null; titulo: string; indicaciones: string | null; vence: string | null; respuesta: string | null; animo: string | null; comentario: string | null; respondida_at: string | null; revisada: boolean; created_at: string };
+export type Tarea = { id: string; paciente_id: string; product_id: string | null; titulo: string; indicaciones: string | null; vence: string | null; respuesta: string | null; animo: string | null; comentario: string | null; respondida_at: string | null; revisada: boolean; comentario_psicologa?: string | null; revisada_at?: string | null; created_at: string };
 export type Pago = { id: string; paciente_id: string; concepto: string; monto: number; vence: string; estado: "pendiente" | "comprobante" | "pagado"; comprobante_path: string | null; comprobante_at: string | null; pagado_at: string | null };
 export type Obs = { id: string; valor: string; created_at: string };
 export const RESP_LABEL: Record<string, string> = { hecho: "Hecho", a_medias: "A medias", no_pudimos: "No pudimos" };

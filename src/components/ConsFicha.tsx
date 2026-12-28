@@ -14,6 +14,7 @@ import { ESTADO_LABEL, NIVELES, fechaCorta, lima, type Meta, type Nota, type Obs
 const PASOS_F: Paso[] = [
   { t: "f-pagos", titulo: "Pagos con fechas", texto: "Al crear un cobro eliges el día en que vence. Cuando la familia paga, pulsas Marcar pagado y eliges qué día pagó. Si pasa la fecha, el cobro aparece como Vencido." },
   { t: "f-historial", titulo: "Quitar sesiones canceladas", texto: "En el Historial, cada sesión cancelada tiene el botón Quitar. Pide confirmación y queda anotado en el registro de cambios. Las sesiones realizadas no se pueden quitar. Con Ver canceladas las muestras u ocultas." },
+  { t: "f-tareas", titulo: "Tareas con archivos", texto: "Al asignar una tarea eliges un material de la tienda o subes tu propio archivo. La familia puede subir fotos, PDF o Word. Tú los ves, escribes un comentario, devuelves un archivo y marcas la tarea como revisada. Los archivos se borran solos 90 días después." },
 ];
 
 type Tab = "resumen" | "notas" | "metas" | "tareas" | "pagos" | "familia" | "proceso";
@@ -60,10 +61,10 @@ export default function ConsFicha({ p, sesiones, notas, metas, tareas, pagos, ob
         <div className="cn-pi"><h2 style={{ fontSize: 26 }}>{p.nombre}</h2>
           <span className="cn-m">{[p.edad ? `${p.edad} años` : "", p.apoderado ?? "", p.telefono ?? ""].filter(Boolean).join(" · ")}</span></div>
         <span className={`adm-st ${p.estado === "activo" ? "ok" : "warn"}`}>{p.estado === "activo" ? "Activo" : p.estado === "pausa" ? "En pausa" : "Alta"}</span>
-        <span data-tour="f-ayuda"><Tour pasos={PASOS_F} clave="vincorai-guia-ficha-v2" etiqueta="Guía de la ficha" retraso={1600} /></span>
+        <span data-tour="f-ayuda"><Tour pasos={PASOS_F} clave="vincorai-guia-ficha-v3" etiqueta="Guía de la ficha" retraso={1600} /></span>
       </div>
       <nav className="cn-tabs cn-ft" aria-label="Ficha">
-        {TABS.map(([k, l, i]) => <button key={k} type="button" data-tour={k === "pagos" ? "f-pagos" : undefined} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); setOk(""); }}><Icon n={i} size={20} />{l}</button>)}
+        {TABS.map(([k, l, i]) => <button key={k} type="button" data-tour={k === "pagos" ? "f-pagos" : k === "tareas" ? "f-tareas" : undefined} className={tab === k ? "on" : ""} onClick={() => { setTab(k); setMsg(""); setOk(""); }}><Icon n={i} size={20} />{l}</button>)}
       </nav>
 
       {tab === "resumen" && (
